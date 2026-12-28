@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conexão Musical — Protótipo corrigido</title>
+<style>
+:root{--bg:#101827;--panel:#1b2940;--ink:#f6f7fb;--muted:#aab6c8;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#263d5c,#101827 65%);color:var(--ink);font-family:system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:16px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,34px);margin:0}.sub,.hint{color:var(--muted);font-size:13px}
+main{max-width:1000px;margin:auto;padding:10px 16px 28px}.topbar,.actions,.handhead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.status,.player,.handwrap{background:var(--panel);border:1px solid #344762;border-radius:14px;padding:12px}.status{flex:1}.status strong{color:var(--gold)}
+.pill{background:#30415d;border:1px solid #50627c;border-radius:999px;padding:7px 12px;font-size:12px}
+.table{background:linear-gradient(135deg,#174c45,#123a39);border:6px solid #795c3b;border-radius:25px;padding:15px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;min-height:250px}
+.opponents{display:flex;flex-direction:column;gap:8px}.player{font-size:13px}.player.active{outline:2px solid var(--gold)}
+.center{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}.pile{display:flex;align-items:center;flex-direction:column;gap:7px}.card{width:105px;height:148px;border:4px solid white;border-radius:14px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;color:white;box-shadow:0 6px 12px #0005;flex-shrink:0}.num{font-weight:900;text-align:left}.symbol{font-size:43px;line-height:1}.name{font-size:12px;font-weight:900}.foot{font-size:9px}.back{background:repeating-linear-gradient(45deg,#243b66,#243b66 8px,#38568a 8px,#38568a 16px);justify-content:center;align-items:center;font-size:42px}
+.blue{background:#159bd0}.yellow{background:#e9b82d;color:#172033}.green{background:#16965a}.orange{background:#ef7628}.red{background:#cf3438}.purple{background:#71459a}.black{background:#111827}
+.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:800;background:var(--gold);color:#182235;cursor:pointer}.secondary{background:#344762;color:white;border:1px solid #526783}.btn:disabled{opacity:.4}
+.handwrap{margin-top:14px}.hand{display:flex;gap:10px;overflow-x:auto;padding:14px 4px;min-height:170px}.hand .card{cursor:pointer}.hand .card.selected{outline:4px solid var(--gold);transform:translateY(-6px)}
+.notice{color:var(--gold);text-align:center;min-height:24px;font-weight:700;margin:8px}
+.modal{position:fixed;inset:0;background:#050b16eF;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.box{background:#1b2940;border:1px solid #526783;border-radius:20px;padding:22px;max-width:440px;width:100%;max-height:94vh;overflow:auto}.box h2{margin:0 0 10px}.box label{display:block;margin:12px 0 5px;color:var(--muted);font-size:13px}.box input{width:100%;padding:12px;border-radius:9px;border:1px solid #526783;background:#101827;color:white;font-size:16px}.start{width:100%;margin-top:16px;font-size:16px}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:650px){.table{grid-template-columns:1fr;padding:10px}.opponents{display:grid;grid-template-columns:1fr 1fr}.center{order:2}.card{width:92px;height:132px}.symbol{font-size:38px}.hand{min-height:150px}}
+</style>
+</head>
+<body>
+<header><div><h1>🎵 CONEXÃO MUSICAL</h1><div class="sub">Cartas, estratégia e aprendizagem musical</div></div><span class="pill">PROTÓTIPO JOGÁVEL · 4 PARTICIPANTES</span></header>
+<main>
+<div class="topbar"><div class="status" id="turnStatus">Configure os jogadores para começar.</div><div class="pill" id="direction">Sentido: horário ↻</div></div>
+<section class="table">
+<div class="opponents" id="opponents"></div>
+<div class="center">
+<div class="pile"><small>MONTE DE COMPRA</small><div class="card back" id="drawPile">♫</div><small id="drawCount">— cartas</small></div>
+<div class="pile"><small>ÚLTIMA CARTA</small><div id="topCard"></div><small id="discardCount">Mesa</small></div>
+</div>
+<div class="opponents"><div class="player">Jogue uma carta da mesma figura musical ou use uma carta especial.</div><div class="player">Objetivo: ser o primeiro a ficar sem cartas.</div></div>
+</section>
+<div class="notice" id="notice" aria-live="polite"></div>
+<div class="actions"><button class="btn" id="drawBtn" disabled>Comprar carta</button><button class="btn secondary" id="passBtn" disabled>Passar a vez</button><button class="btn secondary" id="newBtn">Nova partida</button></div>
+<section class="handwrap"><div class="handhead"><strong id="handTitle">Mãos dos jogadores</strong><span class="hint">Toque uma vez para selecionar e novamente para jogar.</span></div><div class="hand" id="hand"></div></section>
+</main>
+<footer>Conexão Musical · Demonstração para 2 a 4 participantes no mesmo aparelho.</footer>
+<div class="modal" id="setup"><div class="box"><h2>🎼 Nova partida</h2><p class="sub">Defina de 2 a 4 participantes. Os jogadores se revezam no mesmo aparelho.</p>
+<label>Jogador 1</label><input id="n0" value="Você" maxlength="24">
+<label>Jogador 2</label><input id="n1" value="Jogador 2" maxlength="24">
+<label>Jogador 3 (opcional)</label><input id="n2" value="Jogador 3" maxlength="24">
+<label>Jogador 4 (opcional)</label><input id="n3" value="Jogador 4" maxlength="24">
+<p class="hint">Cada participante recebe 7 cartas. Preencha pelo menos dois nomes.</p>
+<button class="btn start" id="startBtn" type="button">Começar partida</button>
+<div class="hint" id="setupError" role="alert"></div></div></div>
+<script>
+(function(){
+'use strict';
+const values=[
+{id:'semi',name:'SEMIBREVE',short:'1',symbol:'𝅝',color:'blue'},
+{id:'min',name:'MÍNIMA',short:'2',symbol:'𝅗𝅥',color:'yellow'},
+{id:'semn',name:'SEMÍNIMA',short:'4',symbol:'𝅘𝅥',color:'green'},
+{id:'col',name:'COLCHEIA',short:'8',symbol:'𝅘𝅥𝅮',color:'orange'},
+{id:'semicol',name:'SEMICOLCHEIA',short:'16',symbol:'𝅘𝅥𝅯',color:'red'},
+{id:'fusa',name:'FUSA',short:'32',symbol:'𝅘𝅥𝅰',color:'purple'},
+{id:'sfusa',name:'SEMIFUSA',short:'64',symbol:'𝅘𝅥𝅱',color:'orange'}];
+const specials=[
+{id:'fermata',name:'FERMATA',short:'AÇÃO',symbol:'𝄐',color:'black',type:'discard',desc:'Descarte uma carta'},
+{id:'coda',name:'CODA',short:'AÇÃO',symbol:'𝄌',color:'black',type:'skip',desc:'Pule o próximo jogador'},
+{id:'segn',name:'DAL SEGNO',short:'AÇÃO',symbol:'𝄋',color:'black',type:'reverse',desc:'Inverte o sentido'},
+{id:'plus2',name:'COMPASSO BINÁRIO',short:'+2',symbol:'2/4',color:'black',type:'draw',amount:2,desc:'Compre 2 cartas'},
+{id:'plus3',name:'COMPASSO TERNÁRIO',short:'+3',symbol:'3/4',color:'black',type:'draw',amount:3,desc:'Compre 3 cartas'},
+{id:'plus4',name:'COMPASSO QUATERNÁRIO',short:'+4',symbol:'4/4',color:'black',type:'draw',amount:4,desc:'Compre 4 cartas'}];
+let players=[],hands=[],deck=[],discard=[],turn=0,dir=1,selected=-1,drew=false,finished=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeDeck(){const d=[];values.forEach(v=>{for(let i=0;i<8;i++)d.push({...v,uid:Math.random()});});specials.forEach(s=>{for(let i=0;i<2;i++)d.push({...s,uid:Math.random()});});return shuffle(d);}
+function cardHTML(c,extra=''){return '<div class="card '+c.color+' '+extra+'"><div class="num">'+c.short+'</div><div class="symbol">'+c.symbol+'</div><div class="name">'+c.name+'</div><div class="foot">'+(c.desc||'FIGURA MUSICAL')+'</div></div>';}
+function start(){
+ const names=[0,1,2,3].map(i=>$('n'+i).value.trim()).filter(Boolean);
+ if(names.length<2){$('setupError').textContent='Informe pelo menos dois jogadores.';return;}
+ players=names;hands=players.map(()=>[]);deck=makeDeck();discard=[];turn=0;dir=1;selected=-1;drew=false;finished=false;
+ for(let n=0;n<7;n++)hands.forEach(h=>h.push(deck.pop()));
+ let first=deck.pop();while(first.type){deck.unshift(first);first=deck.pop();}discard.push(first);
+ $('setup').classList.add('hidden');$('setupError').textContent='';$('direction').textContent='Sentido: horário ↻';$('notice').textContent='Partida iniciada! Boa diversão!';render();
+}
+function reshuffle(){if(deck.length||discard.length<2)return;const top=discard.pop();deck=shuffle(discard);discard=[top];}
+function draw(n=1){for(let i=0;i<n;i++){reshuffle();if(!deck.length)break;hands[turn].push(deck.pop());}}
+function next(){turn=(turn+dir+players.length)%players.length;selected=-1;drew=false;render();}
+function canPlay(c){const top=discard[discard.length-1];return c.type||c.id===top.id||c.color===top.color;}
+function play(i){if(finished||i<0||i>=hands[turn].length)return;const c=hands[turn][i];if(!canPlay(c)){$('notice').textContent='Essa carta não combina com a mesa.';return;}if(selected!==i){selected=i;render();return;}hands[turn].splice(i,1);discard.push(c);selected=-1;$('notice').textContent=players[turn]+' jogou '+c.name+'.';if(!hands[turn].length){finished=true;$('notice').textContent='🎉 '+players[turn]+' venceu a partida!';render();return;}if(c.type==='reverse'){dir*=-1;$('direction').textContent=dir===1?'Sentido: horário ↻':'Sentido: anti-horário ↺';}if(c.type==='skip'){turn=(turn+dir+players.length)%players.length;}if(c.type==='draw'){const target=(turn+dir+players.length)%players.length;for(let n=0;n<c.amount;n++){reshuffle();if(deck.length)hands[target].push(deck.pop());}}next();}
+function render(){
+ $('turnStatus').innerHTML=finished?'<strong>Partida encerrada</strong>':'Vez de <strong>'+players[turn]+'</strong>';
+ $('opponents').innerHTML=players.map((p,i)=>'<div class="player '+(i===turn?'active':'')+'">'+p+': '+hands[i].length+' cartas</div>').join('');
+ $('topCard').innerHTML=cardHTML(discard[discard.length-1]);$('drawCount').textContent=deck.length+' cartas';$('discardCount').textContent=discard.length+' na mesa';
+ $('handTitle').textContent='Mão de '+players[turn]+' ('+hands[turn].length+' cartas)';
+ $('hand').innerHTML=hands[turn].map((c,i)=>cardHTML(c,i===selected?'selected':'')).join('');
+ [...$('hand').children].forEach((el,i)=>el.addEventListener('click',()=>play(i)));
+ $('drawBtn').disabled=finished||drew;$('passBtn').disabled=finished||!drew;
+}
+$('startBtn').addEventListener('click',start);$('newBtn').addEventListener('click',()=>$('setup').classList.remove('hidden'));
+$('drawBtn').addEventListener('click',()=>{if(finished||drew)return;draw();drew=true;$('notice').textContent=players[turn]+' comprou uma carta.';render();});
+$('passBtn').addEventListener('click',()=>{if(!drew||finished)return;$('notice').textContent=players[turn]+' passou a vez.';next();});
+$('drawPile').addEventListener('click',()=> $('drawBtn').click());
+$('startBtn').click();
+})();
+</script>
+</body>
+</html>
