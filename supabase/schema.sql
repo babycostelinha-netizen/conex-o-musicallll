@@ -102,16 +102,23 @@ on public.friend_requests for update to authenticated
 using (receiver_id = auth.uid() and status = 'pending')
 with check (receiver_id = auth.uid() and status in ('accepted','rejected'));
 
+create or replace function public.is_room_member(p_room_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1 from public.room_players
+    where room_id = p_room_id and user_id = auth.uid()
+  );
+$;
+
 drop policy if exists "Room members see their rooms" on public.rooms;
 create policy "Room members see their rooms"
 on public.rooms for select to authenticated
-using (
-  host_id = auth.uid()
-  or exists (
-    select 1 from public.room_players rp
-    where rp.room_id = rooms.id and rp.user_id = auth.uid()
-  )
-);
+using (host_id = auth.uid() or public.is_room_member(id));
 
 drop policy if exists "Users create rooms as host" on public.rooms;
 create policy "Users create rooms as host"
@@ -126,16 +133,7 @@ using (host_id = auth.uid()) with check (host_id = auth.uid());
 drop policy if exists "Room members see members" on public.room_players;
 create policy "Room members see members"
 on public.room_players for select to authenticated
-using (
-  exists (
-    select 1 from public.room_players mine
-    where mine.room_id = room_players.room_id and mine.user_id = auth.uid()
-  )
-  or exists (
-    select 1 from public.rooms r
-    where r.id = room_players.room_id and r.host_id = auth.uid()
-  )
-);
+using (public.is_room_member(room_id));
 
 -- Criação de sala e entrada por código acontecem no banco, evitando disputa de vagas.
 create or replace function public.create_game_room(p_max_players integer default 4)
