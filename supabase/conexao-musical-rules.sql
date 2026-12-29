@@ -113,10 +113,6 @@ begin
     raise exception 'Você selecionou a mesma carta mais de uma vez.';
   end if;
 
-  foreach c in array array[]::jsonb[] loop
-    null;
-  end loop;
-
   for i in 1..jsonb_array_length(h) loop
     c := h->(i-1);
     if c->>'uid' = any(p_card_uids) then
