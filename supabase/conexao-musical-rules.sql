@@ -2,7 +2,9 @@
 -- Execute este arquivo UMA VEZ no Supabase SQL Editor, depois de online-game.sql.
 
 alter table public.game_states
-  add column if not exists target_value integer not null default 64;
+  add column if not exists target_value integer not null default 1;
+
+alter table public.game_states alter column target_value set default 1;
 
 create or replace function public.start_game(p_room_id uuid)
 returns void
@@ -35,13 +37,13 @@ begin
 
   for card_id, card_name, card_symbol, card_color, card_value in
     select * from (values
-      ('semibreve','SEMIBREVE','𝅝','blue',64),
-      ('minima','MÍNIMA','𝅗𝅥','yellow',32),
-      ('seminima','SEMÍNIMA','𝅘𝅥','green',16),
+      ('semibreve','SEMIBREVE','𝅝','blue',1),
+      ('minima','MÍNIMA','𝅗𝅥','yellow',2),
+      ('seminima','SEMÍNIMA','𝅘𝅥','green',4),
       ('colcheia','COLCHEIA','𝅘𝅥𝅮','orange',8),
-      ('semicolcheia','SEMICOLCHEIA','𝅘𝅥𝅯','red',4),
-      ('fusa','FUSA','𝅘𝅥𝅰','purple',2),
-      ('semifusa','SEMIFUSA','𝅘𝅥𝅱','orange',1)
+      ('semicolcheia','SEMICOLCHEIA','𝅘𝅥𝅯','red',16),
+      ('fusa','FUSA','𝅘𝅥𝅰','purple',32),
+      ('semifusa','SEMIFUSA','𝅘𝅥𝅱','orange',64)
     ) as figures(id,name,symbol,color,value)
   loop
     for i in 1..8 loop
@@ -56,7 +58,7 @@ begin
   select jsonb_agg(value order by random()) into deck
   from jsonb_array_elements(deck);
 
-  -- A partida sempre começa com uma semibreve, a figura de maior duração.
+  -- A partida sempre começa com uma semibreve, que nesta regra vale 1.
   select value into top_card
   from jsonb_array_elements(deck)
   where value->>'id'='semibreve'
@@ -77,7 +79,7 @@ begin
   end loop;
 
   insert into public.game_states(room_id,draw_pile,discard_pile,current_turn,target_value)
-  values(p_room_id,coalesce(deck,'[]'::jsonb),jsonb_build_array(top_card),player_ids[1],64);
+  values(p_room_id,coalesce(deck,'[]'::jsonb),jsonb_build_array(top_card),player_ids[1],1);
   update public.rooms set status='playing' where id=p_room_id;
 end;
 $$;
