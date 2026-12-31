@@ -219,7 +219,10 @@ begin
 
   update public.game_states
   set draw_pile=gs.draw_pile, discard_pile=gs.discard_pile, target_value=new_target,
-      direction=new_direction, current_turn=victim, updated_at=now(),
+      direction=new_direction, -- quem compra (+2, +3, +4) perde a vez
+      current_turn=case when kind='draw' then
+        (select user_id from public.room_players where room_id=p_room_id and seat=((next_seat - 1 + new_direction + players) % players) + 1)
+        else victim end, updated_at=now(),
       status=case when jsonb_array_length(remaining)=0 then 'finished' else 'playing' end
   where room_id=p_room_id;
   if jsonb_array_length(remaining)=0 then
