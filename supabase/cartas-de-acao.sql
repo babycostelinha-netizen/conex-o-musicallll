@@ -159,7 +159,9 @@ begin
 
   if kind is null then
     select sum((value->>'value')::numeric) into total from jsonb_array_elements(chosen);
-    if total <> gs.target_value then raise exception 'As cartas escolhidas não têm a mesma duração da carta da mesa.'; end if;
+    if gs.target_value = 0 then
+      if jsonb_array_length(chosen) <> 1 then raise exception 'Mesa livre: jogue uma carta só.'; end if;
+    elsif total <> gs.target_value then raise exception 'As cartas escolhidas não têm a mesma duração da carta da mesa.'; end if;
     new_target := (last_card->>'value')::numeric;
   elsif kind='wild' then
     -- Bequadro: só quando nenhuma soma de figuras serve. A figura escolhida vira a carta da mesa.
@@ -169,7 +171,7 @@ begin
     loop
       if total + figure_value <= gs.target_value then total := total + figure_value; end if;
     end loop;
-    if total = gs.target_value then
+    if total = gs.target_value and (gs.target_value > 0 or exists(select 1 from jsonb_array_elements(h) where value->>'type'='figure')) then
       raise exception 'Você ainda tem jogada com as figuras. O Bequadro é só para quando não tiver.';
     end if;
     if exists(select 1 from jsonb_array_elements(h) where value->>'type'='figure') then
@@ -187,10 +189,10 @@ begin
     if jsonb_array_length(chosen) <> 2 and not (jsonb_array_length(h)=1) then
       raise exception 'Com a Fermata, escolha mais uma carta para descartar.';
     end if;
-    new_target := gs.target_value;
+    new_target := 0; -- carta de ação deixa a mesa livre
   else
     if jsonb_array_length(chosen) <> 1 then raise exception 'Jogue a carta de ação sozinha.'; end if;
-    new_target := gs.target_value;
+    new_target := 0; -- carta de ação deixa a mesa livre
     if kind='reverse' then new_direction := -gs.direction; end if;
   end if;
 
