@@ -96,6 +96,7 @@ declare
   chosen jsonb := '[]'::jsonb;
   remaining jsonb;
   c jsonb;
+  last_card jsonb;
   total integer := 0;
   found_count integer := 0;
   current_seat integer;
@@ -128,13 +129,18 @@ begin
     raise exception 'A soma das cartas precisa ser exatamente %.',gs.target_value;
   end if;
 
+  -- A última carta da combinação passa a ser a carta de referência da próxima rodada.
+  last_card := chosen->(jsonb_array_length(chosen)-1);
+
   select coalesce(jsonb_agg(value),'[]'::jsonb) into remaining
   from jsonb_array_elements(h)
   where not (value->>'uid'=any(p_card_uids));
 
   update public.player_hands set hand=remaining where room_id=p_room_id and user_id=auth.uid();
   update public.game_states
-  set discard_pile=discard_pile||chosen,updated_at=now()
+  set discard_pile=discard_pile||chosen,
+      target_value=(last_card->>'value')::integer,
+      updated_at=now()
   where room_id=p_room_id;
 
   if jsonb_array_length(remaining)=0 then
