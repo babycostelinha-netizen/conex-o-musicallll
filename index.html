@@ -23,6 +23,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 .modes{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:14px}.modes button{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;min-height:190px;padding:16px 18px;position:relative;overflow:hidden}.modes b{font:400 clamp(44px,11vw,84px)/1 Cartaz,Impact,sans-serif}.modes button+button{background:var(--green)}.modes svg{position:absolute;right:8px;top:10px;height:96px;opacity:.95}
 .friends{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.friends p{margin:4px 0 12px}
 .row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}#joinCode{text-transform:uppercase;letter-spacing:.14em;font-weight:700}#joinCode::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
+.train{margin-top:12px;padding:0 0 4px}.train p{margin:4px 0 12px}.train .row{flex-wrap:wrap}
 .rule{margin-top:34px;padding-top:12px;border-top:2px solid var(--ink);max-width:60ch}
 .list{margin-top:10px}.item{padding:12px 0;border-bottom:2px solid #24102b40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.item .meta{min-width:0}.item strong{display:block}.item small{color:var(--muted)}
 .roomcode{font:400 clamp(64px,19vw,132px)/1.1 Cartaz,Impact,sans-serif;letter-spacing:.05em;color:var(--red);margin-top:16px}.gamebar{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.gamebar>div{flex:1;min-width:220px}.notice{color:#9c1508;font-weight:700;min-height:22px;margin:12px 0}.online{color:var(--green);font-weight:700}.offline{color:#9c1508;font-weight:700}
@@ -97,6 +98,11 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 .searching .note{width:150px;animation:spin 3s linear infinite}.searching .clock{font:400 84px/1 Cartaz,Impact,sans-serif;margin:10px 0 4px;font-variant-numeric:tabular-nums}
 #againBtn{position:absolute;left:50%;bottom:calc(var(--hh) + 18px);translate:-50% 0;z-index:9;font-size:18px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.searching .note{animation:none}}
+/* Aula: balão do professor e cartas que devem ser tocadas. */
+.coach{position:absolute;right:3%;top:20%;width:min(300px,26vw);z-index:7;background:#fff6dc;color:#24102b;border-radius:3px;padding:14px 16px}.coach p{margin:0;font-size:17px;line-height:1.4}.coach button{margin-top:12px}
+.hand .card.hint:not(.selected){animation:nudge 1s ease-in-out infinite alternate;box-shadow:0 0 0 4px #f5b81c}@keyframes nudge{to{translate:0 -10px}}
+.teach .hand .card:not(.hint):not(.selected){filter:brightness(.6)}.teach #playCardsBtn:not(:disabled){animation:pulse .9s infinite}
+@media(max-width:1000px){.coach{left:10px;right:10px;top:48px;width:auto;display:flex;align-items:center;gap:12px;padding:10px 12px}.coach p{flex:1;font-size:15px;line-height:1.35}.coach button{margin:0}.teach .seat.top{display:none}}
 /* Quem perde: o disco para, a luz cai e as cartas despencam da mão. */
 .lost .fx{filter:saturate(.35) brightness(.5)}.lost .hand{pointer-events:none}.lost .info{display:none}
 .lost .hand .card{animation:drop 1s cubic-bezier(.5,0,.9,.5) forwards;animation-delay:calc(500ms + var(--i)*90ms)}@keyframes drop{25%{transform:rotate(calc(var(--r)*-1 + 6deg)) translateY(-10px)}100%{transform:translateY(calc(var(--hh) + 60px)) rotate(70deg)}}
@@ -115,6 +121,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 <label>Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
 <div class="auth-actions"><button id="loginBtn">Entrar</button><button id="signupBtn" class="secondary">Criar conta</button></div>
 <div id="authMsg" class="error" role="status"></div>
+<div class="train"><div><h3>Só quer conhecer?</h3><p>Dá para aprender e treinar sem conta.</p></div><div class="row"><button class="secondary" data-practice="aula">Aprender a jogar</button><button class="secondary" data-practice="livre">Treinar</button></div></div>
 </section>
 <section id="appView" class="hidden">
 <div class="appgrid">
@@ -127,6 +134,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 <div class="content">
 <section class="view active" id="view-home"><h2>Jogar agora</h2>
 <div class="modes"><button data-queue="duelo"><svg viewBox="0 0 60 80" fill="#f5b81c" aria-hidden="true"><ellipse cx="22" cy="64" rx="14" ry="9.5" transform="rotate(-24 22 64)"/><path d="M32.2 7h3.6v52h-3.6z"/><path d="M34 6.0c1 9 19 12 14 29 0-9-7-13-14-15z"/></svg><b>Duelo</b>2 jogadores</button><button data-queue="mesa"><svg viewBox="0 0 60 80" fill="#f5b81c" aria-hidden="true"><ellipse cx="22" cy="64" rx="14" ry="9.5" transform="rotate(-24 22 64)"/><path d="M32.2 7h3.6v52h-3.6z"/><path d="M34 6.0c1 9 19 12 14 29 0-9-7-13-14-15z"/><path d="M34 16.5c1 9 19 12 14 29 0-9-7-13-14-15z"/><path d="M34 27.0c1 9 19 12 14 29 0-9-7-13-14-15z"/></svg><b>Mesa</b>até 4 jogadores</button></div>
+<div class="train"><div><h3>Treinar sozinho</h3><p>Contra o Maestro, o adversário do computador. Não precisa de fila.</p></div><div class="row"><button data-practice="livre">Jogar contra o Maestro</button><button class="secondary" data-practice="aula">Aprender a jogar</button></div></div>
 <div class="friends"><div><h3>Chamar alguém</h3><p>Crie uma sala e mande o código.</p><button id="createRoomBtn">Criar sala</button></div>
 <div><h3>Recebeu um código?</h3><p>Digite aqui para entrar na sala.</p><div class="row"><input id="joinCode" maxlength="6" placeholder="Código da sala" aria-label="Código da sala"><button id="joinRoomBtn">Entrar</button></div></div></div>
 <p class="rule">Na sua vez, junte figuras até somar uma semibreve, ou use uma carta de ação. Quem ficar sem cartas primeiro ganha.</p>
@@ -154,6 +162,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 <button id="againBtn" class="hidden">Nova partida</button>
 <div class="banner" id="banner"></div>
 <canvas id="party"></canvas>
+<div class="coach hidden" id="coach"><p id="coachText" role="status"></p><button class="small" id="coachNext">Continuar</button></div>
 </section>
 </div></div></section>
 </main>
@@ -245,20 +254,20 @@ let lastPicked=null,shownHand=null,names={},seats=[],counts={},lastTop=null,last
 function restart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 function hue(id){return [...id].reduce((t,c)=>(t*31+c.charCodeAt(0))%360,7);}
 function seatHTML(id,n,label,now,withFan){const k=Math.min(n??3,9);const fan=withFan?'<div class="fan">'+Array.from({length:k},(_,i)=>'<i class="bk" style="--i:'+i+';--r:'+((i-(k-1)/2)*6)+'deg;--y:'+Math.abs(i-(k-1)/2)*2+'px"></i>').join('')+'</div>':'';return '<div class="'+(now?'now':'')+'"><div class="plate"><b>'+escapeHtml(label)+'</b><div class="face" style="--hue:'+hue(id)+'">'+escapeHtml((label[0]||'♪').toUpperCase())+(n===undefined?'':'<em>'+n+'</em>')+'</div></div></div>'+fan;}
-async function refreshGame(){if(!currentRoom)return;const room=currentRoom;const [{data:gs,error:e1},{data:hand,error:e2},{data:members},{data:cnt}]=await Promise.all([db.from('game_states').select('room_id,discard_pile,current_turn,direction,status,updated_at,target_value,draw_count').eq('room_id',room).single(),db.from('player_hands').select('hand').eq('room_id',room).eq('user_id',user.id).single(),db.from('room_players').select('user_id,seat').eq('room_id',room).order('seat'),db.rpc('game_hand_counts',{p_room_id:room})]);if(room!==currentRoom)return;if(e1||e2){say('gameMsg',(e1||e2).message);return;}
+async function refreshGame(){if(!currentRoom||practice)return;const room=currentRoom;const [{data:gs,error:e1},{data:hand,error:e2},{data:members},{data:cnt}]=await Promise.all([db.from('game_states').select('room_id,discard_pile,current_turn,direction,status,updated_at,target_value,draw_count').eq('room_id',room).single(),db.from('player_hands').select('hand').eq('room_id',room).eq('user_id',user.id).single(),db.from('room_players').select('user_id,seat').eq('room_id',room).order('seat'),db.rpc('game_hand_counts',{p_room_id:room})]);if(room!==currentRoom)return;if(e1||e2){say('gameMsg',(e1||e2).message);return;}
 const ids=(members||[]).map(x=>x.user_id);if(ids.some(i=>!names[i])){const {data:ps}=await db.from('profiles').select('id,display_name').in('id',ids);(ps||[]).forEach(p=>names[p.id]=p.display_name);}
 gameState=gs;myHand=hand.hand||[];seats=members||[];counts=Object.fromEntries((cnt||[]).map(x=>[x.user_id,x.cards]));selectedCards=selectedCards.filter(uid=>myHand.some(c=>c.uid===uid));
 const sig=JSON.stringify([room,gs.updated_at,gs.status,gs.current_turn,myHand.map(c=>c.uid),counts]);if(sig!==lastSig){lastSig=sig;renderGame();}}
 function banner(text,sad=false){const b=$('banner');b.textContent=text;b.classList.remove('show');b.classList.toggle('sad',sad);void b.offsetWidth;b.classList.add('show');}
-function renderGame(){const gs=gameState;if(!gs)return;const top=gs.discard_pile[gs.discard_pile.length-1],mine=gs.current_turn===user.id&&gs.status==='playing',free=Number(gs.target_value)===0;
+function renderGame(){const gs=gameState;if(!gs)return;const top=gs.discard_pile[gs.discard_pile.length-1],mine=gs.current_turn===myId()&&gs.status==='playing',free=Number(gs.target_value)===0;
 const first=lastTop===null;if(first){restart($('view-game'),'deal');setTimeout(()=>$('view-game').classList.remove('deal'),1800);}
-if(top.uid!==lastTop){const me0=seats.findIndex(m=>m.user_id===user.id),rest=[...seats.slice(me0+1),...seats.slice(0,me0)].map(m=>m.user_id),at=rest.indexOf(lastTurn),pos=at<0?'me':(rest.length===1?'top':rest.length===2?['left','right'][at]:['left','top','right'][at]);const card=$('topCard');card.style.setProperty('--fx',{left:'-42vw',right:'42vw'}[pos]||'0px');card.style.setProperty('--fy',{me:'42vh',top:'-40vh'}[pos]||'0px');card.innerHTML=cardHTML(top);if(!first){$('burst').style.setProperty('--bc',ink(top));restart($('burst'),'show');}if(!first&&ACTIONS[top.type])banner({reverse:'⟲ INVERTEU!',skip:'PULOU!',discard:'DESCARTE!',wild:'♮ BEQUADRO!',draw:'+'+top.amount+'!'}[top.type]);lastTop=top.uid;}
+if(top.uid!==lastTop){const me0=seats.findIndex(m=>m.user_id===myId()),rest=[...seats.slice(me0+1),...seats.slice(0,me0)].map(m=>m.user_id),at=rest.indexOf(lastTurn),pos=at<0?'me':(rest.length===1?'top':rest.length===2?['left','right'][at]:['left','top','right'][at]);const card=$('topCard');card.style.setProperty('--fx',{left:'-42vw',right:'42vw'}[pos]||'0px');card.style.setProperty('--fy',{me:'42vh',top:'-40vh'}[pos]||'0px');card.innerHTML=cardHTML(top);if(!first){$('burst').style.setProperty('--bc',ink(top));restart($('burst'),'show');}if(!first&&ACTIONS[top.type])banner({reverse:'⟲ INVERTEU!',skip:'PULOU!',discard:'DESCARTE!',wild:'♮ BEQUADRO!',draw:'+'+top.amount+'!'}[top.type]);lastTop=top.uid;}
 $('deckCount').textContent='Comprar ('+gs.draw_count+')';$('goal').textContent=(free?'Mesa livre: qualquer carta':'Forme '+dur(gs.target_value)+' de semibreve');
 $('gameTurn').textContent=gs.status==='finished'?'Fim de jogo':mine?'SUA VEZ!':'Vez de '+(names[gs.current_turn]||'...');$('gameTurn').classList.toggle('mine',mine);
-const me=seats.findIndex(m=>m.user_id===user.id),others=[...seats.slice(me+1),...seats.slice(0,me)];
+const me=seats.findIndex(m=>m.user_id===myId()),others=[...seats.slice(me+1),...seats.slice(0,me)];
 const spots=others.length===1?['top']:others.length===2?['left','right']:['left','top','right'];
 $('gamePlayers').classList.toggle('crowd',others.length>1);$('gamePlayers').innerHTML=others.map((m,i)=>'<div class="seat '+spots[i]+(m.user_id===gs.current_turn?' now':'')+'">'+seatHTML(m.user_id,counts[m.user_id],names[m.user_id]||'Jogador',m.user_id===gs.current_turn,true)+'</div>').join('');
-$('mySeat').className='seat me'+(mine?' now':'');$('mySeat').innerHTML=seatHTML(user.id,myHand.length,names[user.id]||'Você',mine,false);
+$('mySeat').className='seat me'+(mine?' now':'');$('mySeat').innerHTML=seatHTML(myId(),myHand.length,names[myId()]||'Você',mine,false);
 $('ring').classList.toggle('back',gs.direction===-1);lastTurn=gs.current_turn;
 $('handTitle').textContent='Sua mão ('+myHand.length+')';const box=$('myHand'),x=box.scrollLeft;box.innerHTML=myHand.map(c=>cardHTML(c,selectedCards.includes(c.uid))).join('');
 const prev=shownHand;shownHand={room:currentRoom,ids:myHand.map(c=>c.uid)};if(!first&&prev?.room===currentRoom)[...box.children].forEach(el=>{if(!prev.ids.includes(el.dataset.card))el.classList.add('fresh');});
@@ -272,16 +281,94 @@ const fermata=picked.some(c=>c.type==='discard'),wild=!fermata&&picked.some(c=>c
 const ok=wild?(stuck||(free&&!figs.length))&&(figs.length?picked.length===2&&picked.some(c=>!ACTIONS[c.type]):picked.length===1):fermata?(picked.length===2||myHand.length===1):action||free?picked.length===1:picked.length>0&&sum===Number(gs.target_value);
 $('selectionInfo').textContent=!picked.length?'Toque nas cartas para escolher.':wild?(ok?'Bequadro pronto!':stuck?'Escolha também uma figura.':'Você ainda tem jogada com as figuras.'):fermata?(ok?'Fermata pronta!':'Escolha mais uma carta para descartar.'):action?(ok?'Carta de ação pronta!':'Jogue a carta de ação sozinha.'):free?(ok?'Pronto!':'Mesa livre: uma carta só.'):'Soma '+dur(sum)+' de '+dur(gs.target_value);
 if(gs.status==='playing'){$('view-game').classList.remove('lost');playedRoom=gs.room_id;}heat();if(gs.status==='playing');else if(playedRoom===gs.room_id){playedRoom=null;if(myHand.length===0||seats.length===1)celebrate();else lose();}
-for(const id of ['goal','gameTurn','playCardsBtn'])$(id).classList.toggle('hidden',gs.status==='finished');$('againBtn').classList.toggle('hidden',!(gs.status==='finished'&&roomData?.matchmade));$('playCardsBtn').disabled=!mine||!ok;$('drawCardBtn').disabled=!mine;
+for(const id of ['goal','gameTurn','playCardsBtn'])$(id).classList.toggle('hidden',gs.status==='finished');$('againBtn').classList.toggle('hidden',!(gs.status==='finished'&&(practice||roomData?.matchmade)));$('playCardsBtn').disabled=!mine||!ok;$('drawCardBtn').disabled=!mine;
+const st=lesson();if(st){$('drawCardBtn').disabled=!st.draw;if(!st.pick)$('playCardsBtn').disabled=true;const need={...st.pick};picked.forEach(c=>{if(need[c.id])need[c.id]--;});els.forEach((el,i)=>el.classList.toggle('hint',!!need[myHand[i].id]&&!selectedCards.includes(myHand[i].uid)));}
 if(gs.status==='finished'){const w=seats.find(m=>counts[m.user_id]===0);const msg=myHand.length===0?'Você venceu!':''+(w?names[w.user_id]+' venceu!':seats.length===1?'Você venceu! Os outros saíram.':'A partida terminou!');say('gameMsg',msg);}}
-function toggleCard(uid){lastPicked=selectedCards.includes(uid)?null:uid;selectedCards=selectedCards.includes(uid)?selectedCards.filter(x=>x!==uid):[...selectedCards,uid];renderGame();}
-async function playSelectedCards(){const {error}=await db.rpc('play_game_cards',{p_room_id:currentRoom,p_card_uids:selectedCards});if(error){say('gameMsg',error.message);return;}selectedCards=[];say('gameMsg','Combinação jogada!');await refreshGame();}
+function toggleCard(uid){const st=lesson();if(st&&!selectedCards.includes(uid)){const c=myHand.find(x=>x.uid===uid),have=myHand.filter(x=>x.id===c.id&&selectedCards.includes(x.uid)).length;if(!st.pick||have>=(st.pick[c.id]||0))return;}
+lastPicked=selectedCards.includes(uid)?null:uid;selectedCards=selectedCards.includes(uid)?selectedCards.filter(x=>x!==uid):[...selectedCards,uid];renderGame();}
+async function playSelectedCards(){if(practice){practiceMove(()=>practicePlay(practice,'eu',selectedCards),()=>'');return;}const {error}=await db.rpc('play_game_cards',{p_room_id:currentRoom,p_card_uids:selectedCards});if(error){say('gameMsg',error.message);return;}selectedCards=[];say('gameMsg','Combinação jogada!');await refreshGame();}
 $('playCardsBtn').onclick=playSelectedCards;
-$('drawCardBtn').onclick=async()=>{selectedCards=[];const {error}=await db.rpc('draw_game_card',{p_room_id:currentRoom});say('gameMsg',error?.message||'Você comprou uma carta. Se não houver combinação possível, sua vez passa automaticamente.');await refreshGame();};
+$('drawCardBtn').onclick=async()=>{if(practice){practiceMove(()=>practiceDraw(practice,'eu'),()=>practice.turn==='eu'?'Você comprou uma carta e pode jogar.':'Você comprou, mas ainda não dá para jogar. A vez passou.');return;}selectedCards=[];const {error}=await db.rpc('draw_game_card',{p_room_id:currentRoom});say('gameMsg',error?.message||'Você comprou uma carta. Se não houver combinação possível, sua vez passa automaticamente.');await refreshGame();};
 $('backLobbyBtn').onclick=()=>{showView('lobby');refreshRoom();};
-$('quitGameBtn').onclick=()=>closeRoom(currentRoom);
+$('quitGameBtn').onclick=()=>practice?leavePractice():closeRoom(currentRoom);
 async function goHome(msg){if(roomChannel)await db.removeChannel(roomChannel);if(gameChannel)await db.removeChannel(gameChannel);currentRoom=null;roomChannel=gameChannel=null;lastTop=null;lastTurn=null;lastSig='';selectedCards=[];$('gameMsg').textContent='';showView('home');say('homeMsg',msg);refreshRooms();}
 async function closeRoom(id){const quick=id&&id===currentRoom&&roomData?.id===id&&roomData.matchmade,over=quick&&gameState?.status==='finished';if(!id||!over&&!confirm(quick?'Sair da partida? Os outros jogadores continuam sem você.':'Encerrar essa sala? Se você criou a sala, ou se a partida está em andamento, ela acaba para todo mundo.'))return;const {error}=await db.rpc('close_room',{p_room_id:id});if(error){alert(error.message);return;}if(id===currentRoom)await goHome(quick?'Você saiu da partida.':'Sala encerrada.');else refreshRooms();}
+//<motor> Treino no próprio aparelho, com as mesmas regras de supabase/cartas-de-acao.sql.
+const DECK=[['semibreve','SEMIBREVE',1],['minima','MÍNIMA',2],['seminima','SEMÍNIMA',4],['colcheia','COLCHEIA',8],['semicolcheia','SEMICOLCHEIA',16],['fusa','FUSA',32],['semifusa','SEMIFUSA',64]].map(([id,name,n])=>({id,name,value:1/n,type:'figure',copies:8})).concat([['segno','DAL SIGNO','reverse',0,4],['coda','CODA','skip',0,4],['fermata','FERMATA','discard',0,4],['plus2','COMPASSO BINÁRIO','draw',2,4],['plus3','COMPASSO TERNÁRIO','draw',3,3],['plus4','COMPASSO QUATERNÁRIO','draw',4,3],['bequadro','BEQUADRO','wild',0,4]].map(([id,name,type,amount,copies])=>({id,name,value:0,type,amount,copies})));
+let cardSeq=0;
+const makeCard=id=>{const {copies,...c}=DECK.find(x=>x.id===id);return {...c,uid:'t'+(++cardSeq)};};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const isFig=c=>c.type==='figure';
+function newPractice(order){const deck=shuffle(DECK.flatMap(c=>Array.from({length:c.copies},()=>makeCard(c.id)))),top=deck.splice(deck.findIndex(c=>c.id==='semibreve'),1)[0],hands={};for(const p of order)hands[p]=deck.splice(0,12);return {order,hands,draw:deck,discard:[top],turn:order[0],direction:1,target:1,status:'playing',n:0};}
+// Cada figura vale o dobro da seguinte: somar da maior para a menor já diz se existe combinação.
+const reach=(hand,target)=>{let t=0;hand.filter(isFig).map(c=>c.value).sort((a,b)=>b-a).forEach(v=>{if(t+v<=target)t+=v;});return t===target;};
+const seatAfter=(g,who,steps,dir)=>{const k=g.order.length;return g.order[(((g.order.indexOf(who)+steps*dir)%k)+k)%k];};
+function refill(g){if(!g.draw.length){g.draw=shuffle(g.discard.slice(0,-1));g.discard=g.discard.slice(-1);}return g.draw.length>0;}
+function practicePlay(g,who,uids){
+  if(g.status!=='playing'||g.turn!==who)throw new Error('Ainda não é sua vez.');
+  const hand=g.hands[who];let chosen=hand.filter(c=>uids.includes(c.uid));const rest=hand.filter(c=>!uids.includes(c.uid)),acts=chosen.filter(c=>!isFig(c));
+  if(!chosen.length||chosen.length!==uids.length)throw new Error('Selecione pelo menos uma carta.');
+  const lead=acts.find(c=>c.type==='discard')||acts.find(c=>c.type==='wild')||acts[0],kind=lead?.type,figs=hand.some(isFig);let target=0,dir=g.direction;
+  if(!kind){const total=chosen.reduce((t,c)=>t+c.value,0);if(g.target===0){if(chosen.length!==1)throw new Error('Mesa livre: jogue uma carta só.');}else if(total!==g.target)throw new Error('As cartas escolhidas não têm a mesma duração da carta da mesa.');target=chosen.at(-1).value;}
+  else if(kind==='wild'){if(reach(hand,g.target)&&(g.target>0||figs))throw new Error('Você ainda tem jogada com as figuras. O Bequadro é só para quando não tiver.');
+    if(figs){if(chosen.length!==2||!chosen.some(isFig))throw new Error('Jogue o Bequadro junto com uma figura, que vai virar a carta da mesa.');chosen=[...chosen.filter(c=>!isFig(c)),...chosen.filter(isFig)];target=chosen[1].value;}
+    else{if(chosen.length!==1)throw new Error('Jogue o Bequadro sozinho.');target=1;}}
+  else if(kind==='discard'){if(chosen.length!==2&&hand.length!==1)throw new Error('Com a Fermata, escolha mais uma carta para descartar.');chosen=[...chosen.filter(c=>c.type!=='discard'),...chosen.filter(c=>c.type==='discard')];}
+  else{if(chosen.length!==1)throw new Error('Jogue a carta de ação sozinha.');if(kind==='reverse')dir=-dir;}
+  g.hands[who]=rest;g.discard=[...g.discard,...chosen];
+  let next=seatAfter(g,who,kind==='skip'?2:1,dir);
+  if(kind==='draw'){if(rest.length)for(let i=0;i<lead.amount&&refill(g);i++)g.hands[next]=[...g.hands[next],g.draw.shift()];next=seatAfter(g,next,1,dir);}
+  g.target=target;g.direction=dir;g.turn=next;g.n++;if(!rest.length)g.status='finished';
+}
+function practiceDraw(g,who){
+  if(g.status!=='playing'||g.turn!==who)throw new Error('Não é sua vez.');g.n++;
+  if(!refill(g)){g.turn=seatAfter(g,who,1,g.direction);return false;}
+  const c=g.draw.shift(),hand=g.hands[who]=[...g.hands[who],c];
+  if(!reach(hand,g.target)&&hand.every(isFig))g.turn=seatAfter(g,who,1,g.direction);return true;
+}
+// Maestro: guarda as ações para quando trava ou quando alguém está quase ganhando.
+// Só às vezes (skill) enxerga a soma que gasta mais cartas; nas outras joga a mais simples, como uma pessoa.
+function maestroPick(g,who,skill=.35){const sharp=Math.random()<skill;
+  const hand=g.hands[who],figs=hand.filter(isFig),acts=hand.filter(c=>!isFig(c)&&c.type!=='wild'),wild=hand.find(c=>c.type==='wild'),danger=sharp&&g.order.some(p=>p!==who&&g.hands[p].length<=3);let combo=null;
+  if(g.target===0){if(figs.length)combo=[figs[Math.floor(Math.random()*figs.length)]];}
+  else{const T=Math.round(g.target*64),best=Array(T+1).fill(null);best[0]=[];for(const c of figs){const v=Math.round(c.value*64);for(let t=T;t>=v;t--)if(best[t-v]&&(!best[t]||(sharp?best[t-v].length+1>best[t].length:best[t-v].length+1<best[t].length)))best[t]=[...best[t-v],c];}combo=best[T];}
+  const act=(danger&&acts.find(c=>c.type==='draw'||c.type==='skip'))||acts[Math.floor(Math.random()*acts.length)];
+  if(act&&(!combo||danger||(combo.length===1&&Math.random()<.35))){if(act.type!=='discard')return [act.uid];const other=hand.filter(c=>c!==act).sort((a,b)=>(a.type==='figure'?0:1)-(b.type==='figure'?0:1)||b.value-a.value)[0];return other?[act.uid,other.uid]:[act.uid];}
+  if(combo)return combo.map(c=>c.uid);
+  if(wild)return figs.length?[wild.uid,figs[0].uid]:[wild.uid];
+  return null;
+}
+//</motor>
+// Aula: uma partida ensaiada, um conceito por vez.
+const LESSON=[
+ {say:'Na mesa está uma semibreve. Ela vale 1 inteiro. Sua missão é somar o mesmo valor com as suas cartas.'},
+ {say:'O número diz quantas cabem numa semibreve: 2 mínimas, 4 semínimas, 8 colcheias.'},
+ {say:'Toque na mínima (2) e em duas semínimas (4): metade, mais um quarto, mais um quarto. Depois toque em JOGAR.',pick:{minima:1,seminima:2}},
+ {say:'Sua última carta, a semínima, ficou na mesa. Agora o Maestro precisa somar 1/4.',bot:['colcheia','colcheia']},
+ {say:'Ele usou duas colcheias (8). Você não tem como somar 1/8, então use uma carta de ação: o +2.',pick:{plus2:1}},
+ {say:'O Maestro comprou 2 cartas e perdeu a vez. Depois de uma ação, a mesa fica livre. Jogue a semínima (4).',pick:{seminima:1}},
+ {say:'Vez do Maestro. Ele também tem uma semínima.',bot:['seminima']},
+ {say:'Sua semifusa (64) não soma 1/4. Quando não dá para jogar, toque no monte de cartas e compre uma.',draw:true},
+ {say:'Veio uma semínima (4), bem o que a mesa pede. Jogue!',pick:{seminima:1}},
+ {say:'Olhe o Maestro gastando cinco cartas de uma vez: 8 + 16 + 32 + 64 + 64 também dá 1/4.',bot:['colcheia','semicolcheia','fusa','semifusa','semifusa']},
+ {say:'A mesa pede 1/64, a carta que sobrou na sua mão. Quem fica sem cartas primeiro ganha. Jogue!',pick:{semifusa:1}}];
+const BOT='maestro';let practice=null,botTimer=null;
+const myId=()=>practice?'eu':user?.id;
+const lesson=()=>practice?.aula?LESSON[practice.step]:null;
+function startPractice(mode){if(queue)stopQueue();clearTimeout(botTimer);const cards=ids=>ids.map(makeCard);
+practice=mode==='aula'?{order:['eu',BOT],hands:{eu:cards(['minima','seminima','seminima','seminima','plus2','semifusa']),[BOT]:cards(['colcheia','colcheia','seminima','colcheia','semicolcheia','fusa','semifusa','semifusa'])},draw:cards(['semibreve','minima','seminima','fusa','colcheia','minima']),discard:cards(['semibreve']),turn:'eu',direction:1,target:1,status:'playing',n:0,aula:true,step:0}:newPractice(Math.random()<.5?['eu',BOT]:[BOT,'eu']);
+practice.id='treino-'+(++cardSeq);names.eu=profile?.display_name||'Você';names[BOT]='Maestro';currentRoom=practice.id;roomData=null;lastTop=null;lastTurn=null;lastSig='';shownHand=null;selectedCards=[];partyId++;
+say('gameMsg','');$('view-game').classList.remove('lost');$('view-game').classList.toggle('teach',mode==='aula');$('backLobbyBtn').classList.add('hidden');$('quitGameBtn').textContent='Sair';$('againBtn').textContent=mode==='aula'?'Jogar contra o Maestro':'Jogar de novo';
+authUI(true);showView('game');showPractice();paintLesson();}
+function showPractice(){const g=practice;if(!g)return;gameState={room_id:g.id,discard_pile:g.discard,current_turn:g.turn,direction:g.direction,status:g.status,updated_at:g.n,target_value:g.target,draw_count:g.draw.length};myHand=g.hands.eu;seats=g.order.map((user_id,i)=>({user_id,seat:i+1}));counts=Object.fromEntries(g.order.map(p=>[p,g.hands[p].length]));selectedCards=selectedCards.filter(uid=>myHand.some(c=>c.uid===uid));renderGame();
+if(g.status==='playing'&&!g.aula&&g.turn===BOT)botLater(1100+Math.random()*700,()=>{const before=g.hands[BOT].length,pick=maestroPick(g,BOT);if(pick)practicePlay(g,BOT,pick);else practiceDraw(g,BOT);say('gameMsg',pick?'Maestro jogou '+(before-g.hands[BOT].length)+(pick.length>1?' cartas.':' carta.'):g.turn===BOT?'Maestro comprou uma carta.':'Maestro comprou uma carta e passou a vez.');showPractice();});}
+function botLater(ms,fn){const g=practice;clearTimeout(botTimer);botTimer=setTimeout(()=>{if(practice===g)fn();},ms);}
+function paintLesson(){const st=lesson();$('coach').classList.toggle('hidden',!st||practice.status!=='playing');if(!st)return;$('coachText').textContent=st.say;$('coachNext').classList.toggle('hidden',!!(st.pick||st.draw||st.bot));
+if(st.bot)botLater(2600,()=>{const left=[...practice.hands[BOT]],uids=st.bot.map(id=>left.splice(left.findIndex(c=>c.id===id),1)[0].uid);practicePlay(practice,BOT,uids);showPractice();botLater(2200,nextLesson);});}
+function nextLesson(){if(!practice?.aula)return;practice.step++;showPractice();paintLesson();}
+function practiceMove(fn,msg){try{fn();}catch(e){say('gameMsg',e.message);return;}selectedCards=[];say('gameMsg',practice.aula?'':msg());if(practice.aula){if(practice.status==='finished'){showPractice();paintLesson();}else nextLesson();}else showPractice();}
+async function leavePractice(){if(practice.status==='playing'&&!practice.aula&&!confirm('Sair do treino?'))return;clearTimeout(botTimer);practice=null;partyId++;$('coach').classList.add('hidden');$('view-game').classList.remove('teach');$('backLobbyBtn').classList.remove('hidden');$('quitGameBtn').textContent='Encerrar';$('againBtn').textContent='Nova partida';await goHome('');if(!user)authUI(false);}
+$('coachNext').onclick=nextLesson;document.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>startPractice(b.dataset.practice));
 addEventListener('resize',()=>{if($('view-game').classList.contains('active'))renderGame();});
 // Partida rápida: enquanto procura, pergunta ao banco a cada 2 segundos.
 const TURN_SECONDS=45;
@@ -294,7 +381,7 @@ await new Promise(ok=>setTimeout(ok,2000));}}
 async function stopQueue(){if(!queue)return;queue=null;await db.rpc('cancel_match');}
 document.querySelectorAll('[data-queue]').forEach(b=>b.onclick=()=>startQueue(b.dataset.queue));
 $('cancelQueueBtn').onclick=async()=>{showView('home');await stopQueue();};
-$('againBtn').onclick=async()=>{const id=currentRoom,mode=roomData?.max_players===2?'duelo':'mesa';$('againBtn').classList.add('hidden');await db.rpc('close_room',{p_room_id:id});await goHome('');startQueue(mode);};
+$('againBtn').onclick=async()=>{if(practice){startPractice('livre');return;}const id=currentRoom,mode=roomData?.max_players===2?'duelo':'mesa';$('againBtn').classList.add('hidden');await db.rpc('close_room',{p_room_id:id});await goHome('');startQueue(mode);};
 setInterval(async()=>{if($('view-game').classList.contains('active'))heat();if(queue){const t=Math.floor((Date.now()-queue.since)/1000);$('queueClock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');return;}
 if(!currentRoom||!roomData?.matchmade||roomData.id!==currentRoom||gameState?.room_id!==currentRoom||gameState.status!=='playing')return;
 const key=currentRoom+gameState.updated_at;if(key!==turnKey){turnKey=key;turnStart=Date.now();}
@@ -302,7 +389,7 @@ const left=Math.ceil(TURN_SECONDS-(Date.now()-turnStart)/1000);
 $('gameTurn').textContent=(gameState.current_turn===user?.id?'SUA VEZ!':'Vez de '+(names[gameState.current_turn]||'...'))+' '+Math.max(0,left)+'s';
 if(left<-1&&!skipping){skipping=true;try{await db.rpc('skip_idle_turn',{p_room_id:currentRoom});await refreshGame();}finally{setTimeout(()=>skipping=false,2000);}}},1000);
 // Confere a sala de tempos em tempos, caso o aviso em tempo real não chegue.
-setInterval(async()=>{if(!user||!currentRoom||document.hidden)return;const id=currentRoom;const {data,error}=await db.from('rooms').select('status').eq('id',id).maybeSingle();if(id!==currentRoom||error)return;if(!data){await goHome('A sala foi encerrada.');return;}if($('view-game').classList.contains('active'))refreshGame();else if($('view-lobby').classList.contains('active'))refreshRoom();},3000);
+setInterval(async()=>{if(!user||!currentRoom||practice||document.hidden)return;const id=currentRoom;const {data,error}=await db.from('rooms').select('status').eq('id',id).maybeSingle();if(id!==currentRoom||error)return;if(!data){await goHome('A sala foi encerrada.');return;}if($('view-game').classList.contains('active'))refreshGame();else if($('view-lobby').classList.contains('active'))refreshRoom();},3000);
 async function refreshRooms(){if(!user)return;const {data:members}=await db.from('room_players').select('room_id').eq('user_id',user.id);const ids=(members||[]).map(x=>x.room_id);if(!ids.length){$('roomList').innerHTML='<div class="tiny">Você ainda não entrou em nenhuma sala.</div>';return;}const {data:rooms,error}=await db.from('rooms').select('id,code,status,created_at').in('id',ids).order('created_at',{ascending:false}).limit(10);if(error){say('roomsMsg',error.message);return;}$('roomList').innerHTML=(rooms||[]).map(r=>'<div class="item"><div class="meta"><strong>Sala '+escapeHtml(r.code)+'</strong><small>'+escapeHtml(r.status)+'</small></div><span class="row"><button class="small" data-open-room="'+r.id+'">Abrir</button><button class="small danger" data-close-room="'+r.id+'">Encerrar</button></span></div>').join('')+'<button class="danger" id="closeAllBtn">Encerrar todas as salas da lista</button>';$('closeAllBtn').onclick=async()=>{if(!confirm('Encerrar todas as salas da lista?'))return;for(const r of rooms){const {error}=await db.rpc('close_room',{p_room_id:r.id});if(error){say('roomsMsg',error.message);break;}}refreshRooms();};document.querySelectorAll('[data-close-room]').forEach(b=>b.onclick=()=>closeRoom(b.dataset.closeRoom));document.querySelectorAll('[data-open-room]').forEach(b=>b.onclick=()=>openRoom(b.dataset.openRoom));}
 $('connection').textContent='Serviço online';db.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;await enterApp();}});db.auth.onAuthStateChange((_event,session)=>{if(session&& !user){user=session.user;enterApp();}});
 </script>
