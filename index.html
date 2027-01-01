@@ -23,6 +23,9 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 .modes{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:14px}.modes button{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;min-height:190px;padding:16px 18px;position:relative;overflow:hidden}.modes b{font:400 clamp(44px,11vw,84px)/1 Cartaz,Impact,sans-serif}.modes button+button{background:var(--green)}.modes svg{position:absolute;right:8px;top:10px;height:96px;opacity:.95}
 .friends{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.friends p{margin:4px 0 12px}
 .row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}#joinCode{text-transform:uppercase;letter-spacing:.14em;font-weight:700}#joinCode::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
+.check{display:flex;align-items:center;gap:8px;font-weight:400;margin-top:10px}.check input{width:20px;height:20px;accent-color:var(--red)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.levels button{text-align:left;padding:12px;background:var(--green)}.levels button:nth-child(2){background:var(--ink)}.levels button:nth-child(3){background:var(--red)}.levels b{display:block;font:400 26px/1.1 Cartaz,Impact,sans-serif}.levels span{font-size:13px;font-weight:400}
+.item.me{background:#fff6dc;padding-left:12px;padding-right:12px}.place{font:400 30px/1 Cartaz,Impact,sans-serif;min-width:1.4em}.item .meta{flex:1}
 .train{margin-top:12px;padding:0 0 4px}.train p{margin:4px 0 12px}.train .row{flex-wrap:wrap}
 .rule{margin-top:34px;padding-top:12px;border-top:2px solid var(--ink);max-width:60ch}
 .list{margin-top:10px}.item{padding:12px 0;border-bottom:2px solid #24102b40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.item .meta{min-width:0}.item strong{display:block}.item small{color:var(--muted)}
@@ -96,7 +99,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 @media(prefers-reduced-motion:reduce){#view-game *{animation:none!important}}
 /* Partida rápida */
 .searching .note{width:150px;animation:spin 3s linear infinite}.searching .clock{font:400 84px/1 Cartaz,Impact,sans-serif;margin:10px 0 4px;font-variant-numeric:tabular-nums}
-#againBtn{position:absolute;left:50%;bottom:calc(var(--hh) + 18px);translate:-50% 0;z-index:9;font-size:18px;white-space:nowrap}
+.endbtns{position:absolute;left:50%;bottom:calc(var(--hh) + 18px);translate:-50% 0;z-index:11;display:flex;gap:10px}.endbtns button{font-size:17px;white-space:nowrap;padding:12px 16px}.endbtns #rematchBtn{background:#f5b81c;color:#24102b}#rematchBtn.called{animation:pulse .8s infinite}
 @media(prefers-reduced-motion:reduce){.searching .note{animation:none}}
 /* Aula: balão do professor e cartas que devem ser tocadas. */
 .coach{position:absolute;right:3%;top:20%;width:min(300px,26vw);z-index:7;background:#fff6dc;color:#24102b;border-radius:3px;padding:14px 16px}.coach p{margin:0;font-size:17px;line-height:1.4}.coach button{margin-top:12px}
@@ -104,7 +107,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 .teach .hand .card:not(.hint):not(.selected){filter:brightness(.6)}.teach #playCardsBtn:not(:disabled){animation:pulse .9s infinite}
 @media(max-width:1000px){.coach{left:10px;right:10px;top:48px;width:auto;display:flex;align-items:center;gap:12px;padding:10px 12px}.coach p{flex:1;font-size:15px;line-height:1.35}.coach button{margin:0}.teach .seat.top{display:none}}
 /* Quem perde: o disco para, a luz cai e as cartas despencam da mão. */
-.lost .fx{filter:saturate(.35) brightness(.5)}.lost .hand{pointer-events:none}.lost .info{display:none}
+.lost .fx{filter:saturate(.35) brightness(.5)}.lost .hand{pointer-events:none}.gone .hand{visibility:hidden}.lost .info{display:none}
 .lost .hand .card{animation:drop 1s cubic-bezier(.5,0,.9,.5) forwards;animation-delay:calc(500ms + var(--i)*90ms)}@keyframes drop{25%{transform:rotate(calc(var(--r)*-1 + 6deg)) translateY(-10px)}100%{transform:translateY(calc(var(--hh) + 60px)) rotate(70deg)}}
 .lost #topCard{transition:transform 1.2s 1.1s cubic-bezier(.3,1.6,.6,1);transform:rotate(-22deg) translateY(10px)}
 .banner.sad.show{color:#fff6dc;animation:sad 3.6s ease-in forwards}@keyframes sad{0%{opacity:0;translate:0 -50vh}14%{opacity:1;translate:0 0;rotate:0deg}20%{translate:0 -14px}26%{translate:0 0}40%{rotate:0deg}50%{rotate:9deg}56%{rotate:6deg}62%,82%{rotate:7deg;translate:0 0;opacity:1}100%{rotate:24deg;translate:0 70vh;opacity:0}}
@@ -114,33 +117,35 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 <header><div class="disc"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#24102b"/><g fill="none" stroke="#4a2f50"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="48"/></g><path d="M30 70A76 76 0 0 1 70 30M170 130A76 76 0 0 1 130 170" fill="none" stroke="#a58bab" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="#c22e1c"/><circle cx="100" cy="100" r="5" fill="#f5b81c"/></svg></div><h1><span>Conexão</span><span>Musical</span></h1><div class="tag">O jogo de cartas das figuras musicais.</div><div id="connection" class="tiny">Conectando...</div></header>
 <main>
 <section id="authView" class="auth">
-<h2 id="authTitle">Entre no jogo</h2>
-<div id="signupFields" class="hidden"><label>Nome que aparece no jogo</label><input id="displayName" maxlength="24" placeholder="Ex.: Vovô"></div>
-<label>Usuário</label><input id="username" maxlength="20" autocomplete="username" placeholder="seu_usuario">
-<label>E-mail</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com">
-<label>Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
-<div class="auth-actions"><button id="loginBtn">Entrar</button><button id="signupBtn" class="secondary">Criar conta</button></div>
+<h2 id="authTitle">Entrar</h2>
+<div data-signup class="hidden"><label for="displayName">Nome que aparece no jogo</label><input id="displayName" maxlength="24" autocomplete="nickname" placeholder="Ex.: Vovô">
+<label for="username">Usuário, para os amigos te acharem</label><input id="username" maxlength="20" autocomplete="username" autocapitalize="none" placeholder="Ex.: vovo_bach"></div>
+<label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com">
+<label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
+<label class="check"><input type="checkbox" id="showPass"> Mostrar senha</label>
+<div class="auth-actions"><button id="authBtn">Entrar</button><button id="authSwitch" class="secondary">Criar conta</button></div>
 <div id="authMsg" class="error" role="status"></div>
-<div class="train"><div><h3>Só quer conhecer?</h3><p>Dá para aprender e treinar sem conta.</p></div><div class="row"><button class="secondary" data-practice="aula">Aprender a jogar</button><button class="secondary" data-practice="livre">Treinar</button></div></div>
+<div class="train"><div><h3>Só quer conhecer?</h3><p>Dá para aprender e treinar sem conta.</p></div><div class="row"><button class="secondary" data-practice="aula">Aprender a jogar</button><button class="secondary" data-practice="facil">Treinar</button></div></div>
 </section>
 <section id="appView" class="hidden">
 <div class="appgrid">
 <aside class="sidebar">
 <div class="profilebox"><div><strong id="myName">Jogador</strong><div class="tiny" id="myHandle">@usuario</div></div><button class="secondary small" id="logoutBtn">Sair</button></div>
 <div class="nav">
-<button class="active" data-view="home">Início</button><button data-view="friends">Amigos</button><button data-view="rooms">Salas</button>
+<button class="active" data-view="home">Início</button><button data-view="friends">Amigos</button><button data-view="rooms">Salas</button><button data-view="placar">Placar</button>
 </div>
 </aside>
 <div class="content">
 <section class="view active" id="view-home"><h2>Jogar agora</h2>
 <div class="modes"><button data-queue="duelo"><svg viewBox="0 0 60 80" fill="#f5b81c" aria-hidden="true"><ellipse cx="22" cy="64" rx="14" ry="9.5" transform="rotate(-24 22 64)"/><path d="M32.2 7h3.6v52h-3.6z"/><path d="M34 6.0c1 9 19 12 14 29 0-9-7-13-14-15z"/></svg><b>Duelo</b>2 jogadores</button><button data-queue="mesa"><svg viewBox="0 0 60 80" fill="#f5b81c" aria-hidden="true"><ellipse cx="22" cy="64" rx="14" ry="9.5" transform="rotate(-24 22 64)"/><path d="M32.2 7h3.6v52h-3.6z"/><path d="M34 6.0c1 9 19 12 14 29 0-9-7-13-14-15z"/><path d="M34 16.5c1 9 19 12 14 29 0-9-7-13-14-15z"/><path d="M34 27.0c1 9 19 12 14 29 0-9-7-13-14-15z"/></svg><b>Mesa</b>até 4 jogadores</button></div>
-<div class="train"><div><h3>Treinar sozinho</h3><p>Contra o Maestro, o adversário do computador. Não precisa de fila.</p></div><div class="row"><button data-practice="livre">Jogar contra o Maestro</button><button class="secondary" data-practice="aula">Aprender a jogar</button></div></div>
+<div class="train"><div><h3>Treinar sozinho</h3><p>Contra o Maestro, o adversário do computador. Escolha a fase.</p></div><div class="levels"><button data-practice="facil"><b>Fácil</b><span data-record="facil"></span></button><button data-practice="medio"><b>Média</b><span data-record="medio"></span></button><button data-practice="dificil"><b>Difícil</b><span data-record="dificil"></span></button></div><button class="secondary" data-practice="aula">Aprender a jogar</button></div>
 <div class="friends"><div><h3>Chamar alguém</h3><p>Crie uma sala e mande o código.</p><button id="createRoomBtn">Criar sala</button></div>
 <div><h3>Recebeu um código?</h3><p>Digite aqui para entrar na sala.</p><div class="row"><input id="joinCode" maxlength="6" placeholder="Código da sala" aria-label="Código da sala"><button id="joinRoomBtn">Entrar</button></div></div></div>
 <p class="rule">Na sua vez, junte figuras até somar uma semibreve, ou use uma carta de ação. Quem ficar sem cartas primeiro ganha.</p>
 <div id="homeMsg" class="notice"></div></section>
 <section class="view" id="view-queue"><div class="searching"><div class="note"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#24102b"/><g fill="none" stroke="#4a2f50"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="48"/></g><path d="M30 70A76 76 0 0 1 70 30M170 130A76 76 0 0 1 130 170" fill="none" stroke="#a58bab" stroke-width="2"/><circle cx="100" cy="100" r="36" fill="#c22e1c"/><circle cx="100" cy="100" r="5" fill="#f5b81c"/></svg></div><h2 id="queueTitle">Procurando adversário...</h2><div class="clock" id="queueClock">0:00</div><div class="muted" id="queueInfo" role="status"></div><p class="tiny">Deixe esta página aberta. A partida começa sozinha.</p><button class="danger" id="cancelQueueBtn">Cancelar</button></div></section>
 <section class="view" id="view-friends"><h2>Amigos</h2><p class="muted">Pesquise pelo usuário exato para enviar uma solicitação.</p><div class="row"><input id="friendSearch" placeholder="Digite o @usuário"><button id="searchFriendBtn">Pesquisar</button></div><div id="friendSearchResults" class="list"></div><h3>Solicitações recebidas</h3><div id="incomingRequests" class="list"></div><h3>Meus amigos</h3><div id="friendList" class="list"></div><div id="friendsMsg" class="notice"></div></section>
+<section class="view" id="view-placar"><h2>Placar de vitórias</h2><p class="muted">Contam as partidas online terminadas. Quem abandona leva derrota.</p><div id="placarList" class="list"></div></section>
 <section class="view" id="view-rooms"><h2>Salas recentes</h2><p class="muted">Suas salas aparecem aqui enquanto você participa delas.</p><div id="roomList" class="list"></div><div id="roomsMsg" class="notice"></div></section>
 <section class="view" id="view-lobby"><div class="gamebar"><div><h2>Sala de jogo</h2><div class="tiny">Compartilhe este código com os participantes.</div></div><button class="secondary small" id="leaveRoomBtn">Sair da sala</button>
 <button class="danger small" id="endRoomBtn">Encerrar sala</button></div><div class="roomcode" id="roomCode">------</div><div class="center muted" id="roomStatus">Aguardando jogadores...</div><h3>Participantes</h3><div id="roomMembers" class="list"></div><div class="center" style="margin-top:16px"><button id="startGameBtn">Iniciar partida</button></div><div id="lobbyMsg" class="notice"></div></section>
@@ -159,7 +164,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 <div class="seat me" id="mySeat"></div>
 <div class="info"><strong id="handTitle">Sua mão</strong><span id="selectionInfo"></span></div>
 <button id="playCardsBtn" disabled>JOGAR</button>
-<button id="againBtn" class="hidden">Nova partida</button>
+<div class="endbtns hidden" id="endBtns"><button id="rematchBtn">Revanche</button><button id="againBtn">Nova partida</button></div>
 <div class="banner" id="banner"></div>
 <canvas id="party"></canvas>
 <div class="coach hidden" id="coach"><p id="coachText" role="status"></p><button class="small" id="coachNext">Continuar</button></div>
@@ -199,16 +204,30 @@ function cardHTML(c,selected=false){const act=ACTIONS[c.type],v=Number(c.value)|
 return '<div class="card '+(act?'act':'fig')+(selected?' selected':'')+'" style="--ink:'+ink(c)+(act?';--on:#1a1d33':'')+'" data-card="'+escapeHtml(c.uid)+'" title="'+escapeHtml(c.name)+'"><div class="spine"><b>'+tag+'</b><span>'+escapeHtml((c.name||'Carta').replace('COMPASSO ','').replace('SIGNO','SEGNO'))+'</span></div><div class="sheet"><div class="art">'+art(c)+'</div>'+(act?'<div class="desc">'+act+(c.type==='draw'?' '+escapeHtml(c.amount):'')+'</div>':'<div class="meter"><i style="width:'+v*100+'%"></i></div>')+'</div></div>';}
 async function loadProfile(){const {data,error}=await db.from('profiles').select('*').eq('id',user.id).single();if(error)throw error;profile=data;$('myName').textContent=data.display_name;$('myHandle').textContent='@'+data.username;}
 function authUI(on){$('authView').classList.toggle('hidden',on);$('appView').classList.toggle('hidden',!on);}
-async function authAction(mode){say('authMsg','');const email=$('email').value.trim(),password=$('password').value,username=cleanName($('username').value),display_name=$('displayName').value.trim()||username;
-if(!email||!password||password.length<6){say('authMsg','Informe e-mail e senha (mínimo de 6 caracteres).');return;}
-if(mode==='signup'&&!/^[a-z0-9_]{3,20}$/.test(username)){say('authMsg','O usuário deve ter 3–20 caracteres: letras, números ou _.');return;}
-$('loginBtn').disabled=$('signupBtn').disabled=true;
-try{if(mode==='signup'){const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name},emailRedirectTo:'https://babycostelinha-netizen.github.io/conex-o-musicallll/'}});if(error)throw error;if(!data.session){say('authMsg','Conta criada! Confirme o e-mail enviado e depois entre.');return;}user=data.user;}else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;user=data.user;}
-await enterApp();}catch(e){say('authMsg',e.message||'Não foi possível autenticar.');}finally{$('loginBtn').disabled=$('signupBtn').disabled=false;}}
+let authMode='login';
+function setAuthMode(mode){authMode=mode;const up=mode==='signup';document.querySelectorAll('[data-signup]').forEach(x=>x.classList.toggle('hidden',!up));$('authTitle').textContent=$('authBtn').textContent=up?'Criar conta':'Entrar';$('authSwitch').textContent=up?'Já tenho conta':'Criar conta';$('password').autocomplete=up?'new-password':'current-password';say('authMsg','');}
+function authError(e){const m=e?.message||'';if(/already registered|already been registered/i.test(m)){setAuthMode('login');return 'Esse e-mail já tem conta. Digite a senha e toque em Entrar.';}
+if(/invalid login/i.test(m))return 'E-mail ou senha errados. Toque em "Mostrar senha" para conferir.';
+if(/database error/i.test(m))return 'Esse usuário já existe. Escolha outro.';
+if(/not confirmed/i.test(m))return 'Falta confirmar o e-mail. Abra a mensagem que enviamos e toque no link.';
+if(/rate limit|too many|security purposes/i.test(m))return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.';
+if(/valid.*email|email.*invalid/i.test(m))return 'Esse e-mail não parece certo. Confira e tente de novo.';
+if(/password/i.test(m))return 'Essa senha é fraca. Use pelo menos 6 caracteres, com letras e números.';
+if(/fetch|network/i.test(m))return 'Sem conexão. Confira sua internet e tente de novo.';return 'Não deu para entrar: '+m;}
+async function authAction(){say('authMsg','');const up=authMode==='signup',email=$('email').value.trim(),password=$('password').value,display_name=$('displayName').value.trim();
+const username=cleanName($('username').value||(up?display_name:'')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s.-]+/g,'_').replace(/[^a-z0-9_]/g,'').slice(0,20);
+if(up&&!display_name){say('authMsg','Digite o nome que vai aparecer no jogo.');return;}
+if(up&&username.length<3){say('authMsg','O usuário precisa de pelo menos 3 letras ou números.');return;}
+if(up)$('username').value=username;
+if(!email){say('authMsg','Digite seu e-mail.');return;}if(password.length<6){say('authMsg','A senha tem pelo menos 6 caracteres.');return;}
+$('authBtn').disabled=true;
+try{if(up){const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name},emailRedirectTo:'https://babycostelinha-netizen.github.io/conex-o-musicallll/'}});if(error)throw error;if(!data.session){say('authMsg','Conta criada! Confirme o e-mail enviado e depois entre.');return;}user=data.user;}else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;user=data.user;}
+await enterApp();}catch(e){say('authMsg',authError(e));}finally{$('authBtn').disabled=false;}}
 async function enterApp(){if(!user)return;try{await loadProfile();authUI(true);showView('home');await refreshFriends();await refreshRooms();}catch(e){authUI(false);say('authMsg','Erro ao carregar perfil: '+e.message);}}
-$('loginBtn').onclick=()=>authAction('login');$('signupBtn').onclick=()=>{const open=$('signupFields').classList.contains('hidden');$('signupFields').classList.toggle('hidden',!open);$('authTitle').textContent=open?'Criar conta':'Entre no jogo';if(open){$('loginBtn').classList.add('hidden');$('signupBtn').textContent='Cadastrar';$('signupBtn').onclick=()=>authAction('signup');}else{$('loginBtn').classList.remove('hidden');$('signupBtn').textContent='Criar conta';$('signupBtn').onclick=()=>{$('signupFields').classList.remove('hidden');$('authTitle').textContent='Criar conta';$('loginBtn').classList.add('hidden');$('signupBtn').textContent='Cadastrar';$('signupBtn').onclick=()=>authAction('signup');};}};
+$('authBtn').onclick=authAction;$('authSwitch').onclick=()=>setAuthMode(authMode==='login'?'signup':'login');$('showPass').onchange=e=>$('password').type=e.target.checked?'text':'password';
+$('authView').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox])'))authAction();});
 $('logoutBtn').onclick=async()=>{await stopQueue();await db.auth.signOut();if(roomChannel)await db.removeChannel(roomChannel);if(gameChannel)await db.removeChannel(gameChannel);user=null;profile=null;currentRoom=null;authUI(false);};
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{stopQueue();showView(b.dataset.view);if(b.dataset.view==='friends')refreshFriends();if(b.dataset.view==='rooms')refreshRooms();});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{stopQueue();showView(b.dataset.view);if(b.dataset.view==='friends')refreshFriends();if(b.dataset.view==='rooms')refreshRooms();if(b.dataset.view==='placar')refreshPlacar();});
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showView(b.dataset.goto));
 async function refreshFriends(){if(!user)return;const {data:requests,error}=await db.from('friend_requests').select('id,sender_id,receiver_id,status,created_at').eq('receiver_id',user.id).eq('status','pending');if(error){say('friendsMsg',error.message);return;}const ids=(requests||[]).map(x=>x.sender_id);let senders=[];if(ids.length){const r=await db.from('profiles').select('id,username,display_name').in('id',ids);senders=r.data||[];} $('incomingRequests').innerHTML=requests?.length?requests.map(q=>{const p=senders.find(x=>x.id===q.sender_id);return '<div class="item"><div class="meta"><strong>'+escapeHtml(p?.display_name||'Jogador')+'</strong><small>@'+escapeHtml(p?.username||'')+'</small></div><button class="small" data-accept="'+q.id+'">Aceitar</button></div>';}).join(''):'<div class="tiny">Nenhuma solicitação pendente.</div>';
 const {data:accepted}=await db.from('friend_requests').select('sender_id,receiver_id').eq('status','accepted').or('sender_id.eq.'+user.id+',receiver_id.eq.'+user.id);const friendIds=(accepted||[]).map(x=>x.sender_id===user.id?x.receiver_id:x.sender_id);let friends=[];if(friendIds.length){const r=await db.from('profiles').select('id,username,display_name').in('id',friendIds);friends=r.data||[];} $('friendList').innerHTML=friends.length?friends.map(p=>'<div class="item"><div class="meta"><strong>'+escapeHtml(p.display_name)+'</strong><small>@'+escapeHtml(p.username)+'</small></div><button class="secondary small" data-invite="'+p.id+'">Convidar</button></div>').join(''):'<div class="tiny">Seus amigos aparecerão aqui.</div>';
@@ -218,7 +237,7 @@ $('searchFriendBtn').onclick=async()=>{const term=cleanName($('friendSearch').va
 async function createRoom(){say('homeMsg','Criando sala...');const {data,error}=await db.rpc('create_game_room',{p_max_players:4});if(error){say('homeMsg',error.message);return;}await openRoom(data[0].room_id);}
 async function joinRoom(){const code=$('joinCode').value.trim().toUpperCase();if(code.length!==6){say('homeMsg','Digite o código de 6 caracteres.');return;}say('homeMsg','Entrando na sala...');const {data,error}=await db.rpc('join_game_room',{p_code:code});if(error){say('homeMsg',error.message);return;}await openRoom(data);}
 $('createRoomBtn').onclick=createRoom;$('joinRoomBtn').onclick=joinRoom;$('joinCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase());
-async function openRoom(id){$('view-game').classList.remove('lost');currentRoom=id;lastTop=null;lastTurn=null;lastSig='';selectedCards=[];if(roomChannel)await db.removeChannel(roomChannel);if(gameChannel)await db.removeChannel(gameChannel);showView('lobby');await refreshRoom();roomChannel=db.channel('room-'+id).on('postgres_changes',{event:'*',schema:'public',table:'room_players',filter:'room_id=eq.'+id},()=>refreshRoom()).on('postgres_changes',{event:'*',schema:'public',table:'rooms',filter:'id=eq.'+id},()=>refreshRoom()).subscribe();const {data:gs}=await db.from('game_states').select('room_id').eq('room_id',id).maybeSingle();if(gs){await openGame();}}
+async function openRoom(id){$('view-game').classList.remove('lost','gone');currentRoom=id;lastTop=null;lastTurn=null;lastSig='';selectedCards=[];if(roomChannel)await db.removeChannel(roomChannel);if(gameChannel)await db.removeChannel(gameChannel);showView('lobby');await refreshRoom();roomChannel=db.channel('room-'+id).on('postgres_changes',{event:'*',schema:'public',table:'room_players',filter:'room_id=eq.'+id},()=>refreshRoom()).on('postgres_changes',{event:'*',schema:'public',table:'rooms',filter:'id=eq.'+id},()=>refreshRoom()).subscribe();const {data:gs}=await db.from('game_states').select('room_id').eq('room_id',id).maybeSingle();if(gs){await openGame();}}
 async function refreshRoom(){if(!currentRoom)return;const {data:room,error}=await db.from('rooms').select('*').eq('id',currentRoom).single();if(error){say('lobbyMsg',error.message);return;}roomData=room;$('roomCode').textContent=room.code;$('roomStatus').textContent=room.status==='waiting'?'Aguardando jogadores...':room.status==='playing'?'Partida em andamento':'Partida encerrada';const {data:members}=await db.from('room_players').select('user_id,seat').eq('room_id',currentRoom).order('seat');roomPlayers=members||[];const ids=roomPlayers.map(x=>x.user_id);let ps=[];if(ids.length){const r=await db.from('profiles').select('id,display_name,username').in('id',ids);ps=r.data||[];} $('roomMembers').innerHTML=roomPlayers.map(m=>{const p=ps.find(x=>x.id===m.user_id);return '<div class="item"><div class="meta"><strong>'+escapeHtml(p?.display_name||'Jogador')+(m.user_id===room.host_id?' (dono da sala)':'')+'</strong><small>@'+escapeHtml(p?.username||'')+'</small></div><span class="tiny">Lugar '+m.seat+'</span></div>';}).join('');$('startGameBtn').classList.toggle('hidden',room.host_id!==user.id);$('startGameBtn').disabled=roomPlayers.length<2||room.status!=='waiting';if(room.status==='playing')openGame();}
 $('leaveRoomBtn').onclick=async()=>{if(roomChannel)await db.removeChannel(roomChannel);if(gameChannel)await db.removeChannel(gameChannel);currentRoom=null;roomChannel=gameChannel=null;showView('home');};
 $('endRoomBtn').onclick=()=>closeRoom(currentRoom);
@@ -245,7 +264,7 @@ const t0=performance.now();let last=t0;(function frame(now){x.clearRect(0,0,W,H)
 for(let i=ps.length-1;i>=0;i--){const p=ps[i],drag=Math.pow(p.conf?.985:.965,k);p.vx*=drag;p.vy=p.vy*drag+(p.conf?.16:.05)*k;p.x+=p.vx*k;p.y+=p.vy*k;p.life-=p.d*k;if(p.life<=0||p.y>H+30){ps.splice(i,1);continue;}
 x.globalAlpha=Math.min(1,p.life*2);x.fillStyle=p.c;if(p.conf){p.r+=p.vr*k;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(p.r*3));x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();}else{x.beginPath();x.arc(p.x,p.y,2.6,0,7);x.fill();}}
 x.globalAlpha=1;if(ps.length||now-t0<3300)requestAnimationFrame(frame);})(t0);}
-function lose(){$('view-game').classList.add('lost');banner('Não foi dessa vez',true);
+function lose(){$('view-game').classList.add('lost');setTimeout(()=>{if($('view-game').classList.contains('lost'))$('view-game').classList.add('gone');},2700);banner('Não foi dessa vez',true);
 if(!muted&&audio?.state==='running'){tone('sawtooth',311,305,.1,.3,.11);tone('sawtooth',294,288,.45,.3,.11);tone('sawtooth',277,271,.8,.3,.11);tone('sawtooth',262,196,1.15,1.3,.13);}
 // O disco perde rotação até parar.
 const spin=$('ring').firstElementChild.getAnimations?.().find(a=>a.animationName==='spin'),t0=performance.now();if(spin)(function slow(now){if(!$('view-game').classList.contains('lost'))return;const k=Math.max(0,1-(now-t0)/2200);spin.playbackRate=k*1.6;if(k>0)requestAnimationFrame(slow);})(t0);}
@@ -254,10 +273,11 @@ let lastPicked=null,shownHand=null,names={},seats=[],counts={},lastTop=null,last
 function restart(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 function hue(id){return [...id].reduce((t,c)=>(t*31+c.charCodeAt(0))%360,7);}
 function seatHTML(id,n,label,now,withFan){const k=Math.min(n??3,9);const fan=withFan?'<div class="fan">'+Array.from({length:k},(_,i)=>'<i class="bk" style="--i:'+i+';--r:'+((i-(k-1)/2)*6)+'deg;--y:'+Math.abs(i-(k-1)/2)*2+'px"></i>').join('')+'</div>':'';return '<div class="'+(now?'now':'')+'"><div class="plate"><b>'+escapeHtml(label)+'</b><div class="face" style="--hue:'+hue(id)+'">'+escapeHtml((label[0]||'♪').toUpperCase())+(n===undefined?'':'<em>'+n+'</em>')+'</div></div></div>'+fan;}
-async function refreshGame(){if(!currentRoom||practice)return;const room=currentRoom;const [{data:gs,error:e1},{data:hand,error:e2},{data:members},{data:cnt}]=await Promise.all([db.from('game_states').select('room_id,discard_pile,current_turn,direction,status,updated_at,target_value,draw_count').eq('room_id',room).single(),db.from('player_hands').select('hand').eq('room_id',room).eq('user_id',user.id).single(),db.from('room_players').select('user_id,seat').eq('room_id',room).order('seat'),db.rpc('game_hand_counts',{p_room_id:room})]);if(room!==currentRoom)return;if(e1||e2){say('gameMsg',(e1||e2).message);return;}
+async function refreshGame(){if(!currentRoom||practice)return;const room=currentRoom;const [{data:gs,error:e1},{data:hand,error:e2},{data:members},{data:cnt}]=await Promise.all([db.from('game_states').select('room_id,discard_pile,current_turn,direction,status,updated_at,target_value,draw_count').eq('room_id',room).single(),db.from('player_hands').select('hand').eq('room_id',room).eq('user_id',user.id).single(),db.from('room_players').select('*').eq('room_id',room).order('seat'),db.rpc('game_hand_counts',{p_room_id:room})]);if(room!==currentRoom)return;if(e1||e2){say('gameMsg',(e1||e2).message);return;}
 const ids=(members||[]).map(x=>x.user_id);if(ids.some(i=>!names[i])){const {data:ps}=await db.from('profiles').select('id,display_name').in('id',ids);(ps||[]).forEach(p=>names[p.id]=p.display_name);}
+if(gameState?.room_id===room&&gameState.status==='finished'&&gs.status==='playing'){lastTop=null;lastTurn=null;shownHand=null;selectedCards=[];partyId++;$('banner').classList.remove('show');say('gameMsg','Revanche! Quem perdeu começa.');}
 gameState=gs;myHand=hand.hand||[];seats=members||[];counts=Object.fromEntries((cnt||[]).map(x=>[x.user_id,x.cards]));selectedCards=selectedCards.filter(uid=>myHand.some(c=>c.uid===uid));
-const sig=JSON.stringify([room,gs.updated_at,gs.status,gs.current_turn,myHand.map(c=>c.uid),counts]);if(sig!==lastSig){lastSig=sig;renderGame();}}
+const sig=JSON.stringify([room,gs.updated_at,gs.status,gs.current_turn,myHand.map(c=>c.uid),counts,seats.map(m=>m.rematch)]);if(sig!==lastSig){lastSig=sig;renderGame();}}
 function banner(text,sad=false){const b=$('banner');b.textContent=text;b.classList.remove('show');b.classList.toggle('sad',sad);void b.offsetWidth;b.classList.add('show');}
 function renderGame(){const gs=gameState;if(!gs)return;const top=gs.discard_pile[gs.discard_pile.length-1],mine=gs.current_turn===myId()&&gs.status==='playing',free=Number(gs.target_value)===0;
 const first=lastTop===null;if(first){restart($('view-game'),'deal');setTimeout(()=>$('view-game').classList.remove('deal'),1800);}
@@ -280,10 +300,21 @@ let t=0;figs.map(c=>Number(c.value)).sort((a,b)=>b-a).forEach(v=>{if(t+v<=gs.tar
 const fermata=picked.some(c=>c.type==='discard'),wild=!fermata&&picked.some(c=>c.type==='wild'),action=picked.some(c=>ACTIONS[c.type]);
 const ok=wild?(stuck||(free&&!figs.length))&&(figs.length?picked.length===2&&picked.some(c=>!ACTIONS[c.type]):picked.length===1):fermata?(picked.length===2||myHand.length===1):action||free?picked.length===1:picked.length>0&&sum===Number(gs.target_value);
 $('selectionInfo').textContent=!picked.length?'Toque nas cartas para escolher.':wild?(ok?'Bequadro pronto!':stuck?'Escolha também uma figura.':'Você ainda tem jogada com as figuras.'):fermata?(ok?'Fermata pronta!':'Escolha mais uma carta para descartar.'):action?(ok?'Carta de ação pronta!':'Jogue a carta de ação sozinha.'):free?(ok?'Pronto!':'Mesa livre: uma carta só.'):'Soma '+dur(sum)+' de '+dur(gs.target_value);
-if(gs.status==='playing'){$('view-game').classList.remove('lost');playedRoom=gs.room_id;}heat();if(gs.status==='playing');else if(playedRoom===gs.room_id){playedRoom=null;if(myHand.length===0||seats.length===1)celebrate();else lose();}
-for(const id of ['goal','gameTurn','playCardsBtn'])$(id).classList.toggle('hidden',gs.status==='finished');$('againBtn').classList.toggle('hidden',!(gs.status==='finished'&&(practice||roomData?.matchmade)));$('playCardsBtn').disabled=!mine||!ok;$('drawCardBtn').disabled=!mine;
+if(gs.status==='playing'){$('view-game').classList.remove('lost','gone');playedRoom=gs.room_id;}heat();if(gs.status==='playing');else if(playedRoom===gs.room_id){playedRoom=null;if(myHand.length===0||seats.length===1){if(practice&&!practice.aula)winLevel();celebrate();}else lose();}
+for(const id of ['goal','gameTurn','playCardsBtn'])$(id).classList.toggle('hidden',gs.status==='finished');paintEnd();$('playCardsBtn').disabled=!mine||!ok;$('drawCardBtn').disabled=!mine;
 const st=lesson();if(st){$('drawCardBtn').disabled=!st.draw;if(!st.pick)$('playCardsBtn').disabled=true;const need={...st.pick};picked.forEach(c=>{if(need[c.id])need[c.id]--;});els.forEach((el,i)=>el.classList.toggle('hint',!!need[myHand[i].id]&&!selectedCards.includes(myHand[i].uid)));}
-if(gs.status==='finished'){const w=seats.find(m=>counts[m.user_id]===0);const msg=myHand.length===0?'Você venceu!':''+(w?names[w.user_id]+' venceu!':seats.length===1?'Você venceu! Os outros saíram.':'A partida terminou!');say('gameMsg',msg);}}
+if(gs.status==='finished'){const w=seats.find(m=>counts[m.user_id]===0);const msg=myHand.length===0?'Você venceu!':''+(w?names[w.user_id]+' venceu!':seats.length===1?'Você venceu! Os outros saíram.':'A partida terminou!');say('gameMsg',msg+(endScore.key===endKey()?endScore.text:''));loadScore();}}
+// Fim de partida: revanche na mesma sala, outro adversário ou, no treino, a próxima fase.
+let endScore={key:'',text:''};const endKey=()=>currentRoom+'|'+gameState?.updated_at;
+async function loadScore(){const key=endKey();if(practice||endScore.key===key)return;endScore={key,text:''};const {data}=await db.rpc('room_score',{p_room_id:currentRoom});if(endScore.key!==key||!data||data.length<2||!data.some(x=>x.wins))return;
+const nm=x=>x.user_id===user.id?'Você':names[x.user_id]||'Jogador',list=[...data].sort((a,b)=>(b.user_id===user.id)-(a.user_id===user.id));endScore.text=' Placar: '+(list.length===2?nm(list[0])+' '+list[0].wins+' x '+list[1].wins+' '+nm(list[1]):list.map(x=>nm(x)+' '+x.wins).join(', '));if(endKey()===key&&gameState.status==='finished')renderGame();}
+function paintEnd(){const over=gameState.status==='finished',rb=$('rematchBtn'),ab=$('againBtn');$('endBtns').classList.toggle('hidden',!over);if(!over)return;rb.classList.remove('called');rb.disabled=false;
+if(practice){const next=!practice.aula&&myHand.length===0&&LEVELS[practice.level].next;rb.classList.toggle('hidden',!next);rb.textContent=next?'Próxima fase: '+LEVELS[next].name:'';ab.classList.remove('hidden');ab.textContent=practice.aula?'Jogar contra o Maestro':'Jogar de novo';return;}
+const mine=seats.find(m=>m.user_id===user.id)?.rematch,rest=seats.filter(m=>m.user_id!==user.id),asked=rest.filter(m=>m.rematch),waiting=rest.filter(m=>!m.rematch);
+rb.classList.toggle('hidden',!rest.length||rest[0].rematch===undefined);rb.disabled=!!mine;rb.textContent=mine?'Esperando '+(waiting.length===1?names[waiting[0].user_id]||'resposta':'os outros'):asked.length?'Aceitar revanche':'Revanche';rb.classList.toggle('called',!mine&&asked.length>0);
+ab.classList.toggle('hidden',!roomData?.matchmade);ab.textContent='Outro adversário';if(mine&&rest.length&&!waiting.length)askRematch();}
+async function askRematch(){const {error}=await db.rpc('rematch',{p_room_id:currentRoom});if(error)say('gameMsg',error.message);await refreshGame();}
+$('rematchBtn').onclick=()=>{if(practice){startPractice(LEVELS[practice.level].next);return;}$('rematchBtn').disabled=true;askRematch();};
 function toggleCard(uid){const st=lesson();if(st&&!selectedCards.includes(uid)){const c=myHand.find(x=>x.uid===uid),have=myHand.filter(x=>x.id===c.id&&selectedCards.includes(x.uid)).length;if(!st.pick||have>=(st.pick[c.id]||0))return;}
 lastPicked=selectedCards.includes(uid)?null:uid;selectedCards=selectedCards.includes(uid)?selectedCards.filter(x=>x!==uid):[...selectedCards,uid];renderGame();}
 async function playSelectedCards(){if(practice){practiceMove(()=>practicePlay(practice,'eu',selectedCards),()=>'');return;}const {error}=await db.rpc('play_game_cards',{p_room_id:currentRoom,p_card_uids:selectedCards});if(error){say('gameMsg',error.message);return;}selectedCards=[];say('gameMsg','Combinação jogada!');await refreshGame();}
@@ -326,14 +357,16 @@ function practiceDraw(g,who){
   const c=g.draw.shift(),hand=g.hands[who]=[...g.hands[who],c];
   if(!reach(hand,g.target)&&hand.every(isFig))g.turn=seatAfter(g,who,1,g.direction);return true;
 }
-// Maestro: guarda as ações para quando trava ou quando alguém está quase ganhando.
-// Só às vezes (skill) enxerga a soma que gasta mais cartas; nas outras joga a mais simples, como uma pessoa.
-function maestroPick(g,who,skill=.35){const sharp=Math.random()<skill;
-  const hand=g.hands[who],figs=hand.filter(isFig),acts=hand.filter(c=>!isFig(c)&&c.type!=='wild'),wild=hand.find(c=>c.type==='wild'),danger=sharp&&g.order.some(p=>p!==who&&g.hands[p].length<=3);let combo=null;
+// Maestro. sharp: chance de enxergar a soma que gasta mais cartas e de atacar quem está quase ganhando.
+// miss: chance de não ver a jogada e comprar uma carta. tease: chance de gastar ação mesmo tendo soma.
+const SKILL={facil:{sharp:0,miss:.45,tease:0},medio:{sharp:.15,miss:.2,tease:.2},dificil:{sharp:.85,miss:0,tease:.35}};
+function maestroPick(g,who,lv=SKILL.dificil){
+  if(!g.blink&&Math.random()<lv.miss){g.blink=true;return null;}g.blink=false;
+  const sharp=Math.random()<lv.sharp,hand=g.hands[who],figs=hand.filter(isFig),acts=hand.filter(c=>!isFig(c)&&c.type!=='wild'),wild=hand.find(c=>c.type==='wild'),danger=sharp&&g.order.some(p=>p!==who&&g.hands[p].length<=3);let combo=null;
   if(g.target===0){if(figs.length)combo=[figs[Math.floor(Math.random()*figs.length)]];}
   else{const T=Math.round(g.target*64),best=Array(T+1).fill(null);best[0]=[];for(const c of figs){const v=Math.round(c.value*64);for(let t=T;t>=v;t--)if(best[t-v]&&(!best[t]||(sharp?best[t-v].length+1>best[t].length:best[t-v].length+1<best[t].length)))best[t]=[...best[t-v],c];}combo=best[T];}
   const act=(danger&&acts.find(c=>c.type==='draw'||c.type==='skip'))||acts[Math.floor(Math.random()*acts.length)];
-  if(act&&(!combo||danger||(combo.length===1&&Math.random()<.35))){if(act.type!=='discard')return [act.uid];const other=hand.filter(c=>c!==act).sort((a,b)=>(a.type==='figure'?0:1)-(b.type==='figure'?0:1)||b.value-a.value)[0];return other?[act.uid,other.uid]:[act.uid];}
+  if(act&&(!combo||danger||(combo.length===1&&Math.random()<lv.tease))){if(act.type!=='discard')return [act.uid];const other=hand.filter(c=>c!==act).sort((a,b)=>(a.type==='figure'?0:1)-(b.type==='figure'?0:1)||b.value-a.value)[0];return other?[act.uid,other.uid]:[act.uid];}
   if(combo)return combo.map(c=>c.uid);
   if(wild)return figs.length?[wild.uid,figs[0].uid]:[wild.uid];
   return null;
@@ -352,23 +385,27 @@ const LESSON=[
  {say:'Veio uma semínima (4), bem o que a mesa pede. Jogue!',pick:{seminima:1}},
  {say:'Olhe o Maestro gastando cinco cartas de uma vez: 8 + 16 + 32 + 64 + 64 também dá 1/4.',bot:['colcheia','semicolcheia','fusa','semifusa','semifusa']},
  {say:'A mesa pede 1/64, a carta que sobrou na sua mão. Quem fica sem cartas primeiro ganha. Jogue!',pick:{semifusa:1}}];
+const LEVELS={facil:{name:'fácil',next:'medio'},medio:{name:'média',next:'dificil'},dificil:{name:'difícil'}};
+let record={};try{record=JSON.parse(localStorage.getItem('cm_fases'))||{};}catch{}
+function paintRecord(){document.querySelectorAll('[data-record]').forEach(el=>{const n=record[el.dataset.record]||0;el.textContent=n?plural(n,'vitória','vitórias'):'Sem vitórias';});}
+function winLevel(){record[practice.level]=(record[practice.level]||0)+1;try{localStorage.setItem('cm_fases',JSON.stringify(record));}catch{}paintRecord();}
 const BOT='maestro';let practice=null,botTimer=null;
 const myId=()=>practice?'eu':user?.id;
 const lesson=()=>practice?.aula?LESSON[practice.step]:null;
 function startPractice(mode){if(queue)stopQueue();clearTimeout(botTimer);const cards=ids=>ids.map(makeCard);
 practice=mode==='aula'?{order:['eu',BOT],hands:{eu:cards(['minima','seminima','seminima','seminima','plus2','semifusa']),[BOT]:cards(['colcheia','colcheia','seminima','colcheia','semicolcheia','fusa','semifusa','semifusa'])},draw:cards(['semibreve','minima','seminima','fusa','colcheia','minima']),discard:cards(['semibreve']),turn:'eu',direction:1,target:1,status:'playing',n:0,aula:true,step:0}:newPractice(Math.random()<.5?['eu',BOT]:[BOT,'eu']);
-practice.id='treino-'+(++cardSeq);names.eu=profile?.display_name||'Você';names[BOT]='Maestro';currentRoom=practice.id;roomData=null;lastTop=null;lastTurn=null;lastSig='';shownHand=null;selectedCards=[];partyId++;
-say('gameMsg','');$('view-game').classList.remove('lost');$('view-game').classList.toggle('teach',mode==='aula');$('backLobbyBtn').classList.add('hidden');$('quitGameBtn').textContent='Sair';$('againBtn').textContent=mode==='aula'?'Jogar contra o Maestro':'Jogar de novo';
+practice.id='treino-'+(++cardSeq);practice.level=mode;names.eu=profile?.display_name||'Você';names[BOT]='Maestro';currentRoom=practice.id;roomData=null;lastTop=null;lastTurn=null;lastSig='';shownHand=null;selectedCards=[];partyId++;
+say('gameMsg',mode==='aula'?'':'Fase '+LEVELS[mode].name);$('view-game').classList.remove('lost','gone');$('view-game').classList.toggle('teach',mode==='aula');$('backLobbyBtn').classList.add('hidden');$('quitGameBtn').textContent='Sair';
 authUI(true);showView('game');showPractice();paintLesson();}
 function showPractice(){const g=practice;if(!g)return;gameState={room_id:g.id,discard_pile:g.discard,current_turn:g.turn,direction:g.direction,status:g.status,updated_at:g.n,target_value:g.target,draw_count:g.draw.length};myHand=g.hands.eu;seats=g.order.map((user_id,i)=>({user_id,seat:i+1}));counts=Object.fromEntries(g.order.map(p=>[p,g.hands[p].length]));selectedCards=selectedCards.filter(uid=>myHand.some(c=>c.uid===uid));renderGame();
-if(g.status==='playing'&&!g.aula&&g.turn===BOT)botLater(1100+Math.random()*700,()=>{const before=g.hands[BOT].length,pick=maestroPick(g,BOT);if(pick)practicePlay(g,BOT,pick);else practiceDraw(g,BOT);say('gameMsg',pick?'Maestro jogou '+(before-g.hands[BOT].length)+(pick.length>1?' cartas.':' carta.'):g.turn===BOT?'Maestro comprou uma carta.':'Maestro comprou uma carta e passou a vez.');showPractice();});}
+if(g.status==='playing'&&!g.aula&&g.turn===BOT)botLater(1100+Math.random()*700,()=>{const before=g.hands[BOT].length,pick=maestroPick(g,BOT,SKILL[g.level]);if(pick)practicePlay(g,BOT,pick);else practiceDraw(g,BOT);say('gameMsg',pick?'Maestro jogou '+(before-g.hands[BOT].length)+(pick.length>1?' cartas.':' carta.'):g.turn===BOT?'Maestro comprou uma carta.':'Maestro comprou uma carta e passou a vez.');showPractice();});}
 function botLater(ms,fn){const g=practice;clearTimeout(botTimer);botTimer=setTimeout(()=>{if(practice===g)fn();},ms);}
 function paintLesson(){const st=lesson();$('coach').classList.toggle('hidden',!st||practice.status!=='playing');if(!st)return;$('coachText').textContent=st.say;$('coachNext').classList.toggle('hidden',!!(st.pick||st.draw||st.bot));
 if(st.bot)botLater(2600,()=>{const left=[...practice.hands[BOT]],uids=st.bot.map(id=>left.splice(left.findIndex(c=>c.id===id),1)[0].uid);practicePlay(practice,BOT,uids);showPractice();botLater(2200,nextLesson);});}
 function nextLesson(){if(!practice?.aula)return;practice.step++;showPractice();paintLesson();}
 function practiceMove(fn,msg){try{fn();}catch(e){say('gameMsg',e.message);return;}selectedCards=[];say('gameMsg',practice.aula?'':msg());if(practice.aula){if(practice.status==='finished'){showPractice();paintLesson();}else nextLesson();}else showPractice();}
-async function leavePractice(){if(practice.status==='playing'&&!practice.aula&&!confirm('Sair do treino?'))return;clearTimeout(botTimer);practice=null;partyId++;$('coach').classList.add('hidden');$('view-game').classList.remove('teach');$('backLobbyBtn').classList.remove('hidden');$('quitGameBtn').textContent='Encerrar';$('againBtn').textContent='Nova partida';await goHome('');if(!user)authUI(false);}
-$('coachNext').onclick=nextLesson;document.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>startPractice(b.dataset.practice));
+async function leavePractice(){if(practice.status==='playing'&&!practice.aula&&!confirm('Sair do treino?'))return;clearTimeout(botTimer);practice=null;partyId++;$('coach').classList.add('hidden');$('view-game').classList.remove('teach');$('backLobbyBtn').classList.remove('hidden');$('quitGameBtn').textContent='Encerrar';await goHome('');if(!user)authUI(false);}
+paintRecord();$('coachNext').onclick=nextLesson;document.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>startPractice(b.dataset.practice));
 addEventListener('resize',()=>{if($('view-game').classList.contains('active'))renderGame();});
 // Partida rápida: enquanto procura, pergunta ao banco a cada 2 segundos.
 const TURN_SECONDS=45;
@@ -381,7 +418,7 @@ await new Promise(ok=>setTimeout(ok,2000));}}
 async function stopQueue(){if(!queue)return;queue=null;await db.rpc('cancel_match');}
 document.querySelectorAll('[data-queue]').forEach(b=>b.onclick=()=>startQueue(b.dataset.queue));
 $('cancelQueueBtn').onclick=async()=>{showView('home');await stopQueue();};
-$('againBtn').onclick=async()=>{if(practice){startPractice('livre');return;}const id=currentRoom,mode=roomData?.max_players===2?'duelo':'mesa';$('againBtn').classList.add('hidden');await db.rpc('close_room',{p_room_id:id});await goHome('');startQueue(mode);};
+$('againBtn').onclick=async()=>{if(practice){startPractice(practice.aula?'facil':practice.level);return;}const id=currentRoom,mode=roomData?.max_players===2?'duelo':'mesa';await db.rpc('close_room',{p_room_id:id});await goHome('');startQueue(mode);};
 setInterval(async()=>{if($('view-game').classList.contains('active'))heat();if(queue){const t=Math.floor((Date.now()-queue.since)/1000);$('queueClock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');return;}
 if(!currentRoom||!roomData?.matchmade||roomData.id!==currentRoom||gameState?.room_id!==currentRoom||gameState.status!=='playing')return;
 const key=currentRoom+gameState.updated_at;if(key!==turnKey){turnKey=key;turnStart=Date.now();}
@@ -390,7 +427,10 @@ $('gameTurn').textContent=(gameState.current_turn===user?.id?'SUA VEZ!':'Vez de 
 if(left<-1&&!skipping){skipping=true;try{await db.rpc('skip_idle_turn',{p_room_id:currentRoom});await refreshGame();}finally{setTimeout(()=>skipping=false,2000);}}},1000);
 // Confere a sala de tempos em tempos, caso o aviso em tempo real não chegue.
 setInterval(async()=>{if(!user||!currentRoom||practice||document.hidden)return;const id=currentRoom;const {data,error}=await db.from('rooms').select('status').eq('id',id).maybeSingle();if(id!==currentRoom||error)return;if(!data){await goHome('A sala foi encerrada.');return;}if($('view-game').classList.contains('active'))refreshGame();else if($('view-lobby').classList.contains('active'))refreshRoom();},3000);
-async function refreshRooms(){if(!user)return;const {data:members}=await db.from('room_players').select('room_id').eq('user_id',user.id);const ids=(members||[]).map(x=>x.room_id);if(!ids.length){$('roomList').innerHTML='<div class="tiny">Você ainda não entrou em nenhuma sala.</div>';return;}const {data:rooms,error}=await db.from('rooms').select('id,code,status,created_at').in('id',ids).order('created_at',{ascending:false}).limit(10);if(error){say('roomsMsg',error.message);return;}$('roomList').innerHTML=(rooms||[]).map(r=>'<div class="item"><div class="meta"><strong>Sala '+escapeHtml(r.code)+'</strong><small>'+escapeHtml(r.status)+'</small></div><span class="row"><button class="small" data-open-room="'+r.id+'">Abrir</button><button class="small danger" data-close-room="'+r.id+'">Encerrar</button></span></div>').join('')+'<button class="danger" id="closeAllBtn">Encerrar todas as salas da lista</button>';$('closeAllBtn').onclick=async()=>{if(!confirm('Encerrar todas as salas da lista?'))return;for(const r of rooms){const {error}=await db.rpc('close_room',{p_room_id:r.id});if(error){say('roomsMsg',error.message);break;}}refreshRooms();};document.querySelectorAll('[data-close-room]').forEach(b=>b.onclick=()=>closeRoom(b.dataset.closeRoom));document.querySelectorAll('[data-open-room]').forEach(b=>b.onclick=()=>openRoom(b.dataset.openRoom));}
+function plural(n,um,varios){return n+' '+(n===1?um:varios);}
+async function refreshPlacar(){const {data,error}=await db.rpc('scoreboard');if(error){$('placarList').textContent=error.code==='PGRST202'?'O placar está quase pronto. Volte daqui a pouco.':'Não deu para carregar o placar: '+error.message;return;}
+$('placarList').innerHTML=data?.length?data.map(x=>'<div class="item'+(x.user_id===user?.id?' me':'')+'"><span class="place">'+Number(x.place)+'</span><div class="meta"><strong>'+escapeHtml(x.display_name)+(x.user_id===user?.id?' (você)':'')+'</strong><small>'+plural(Number(x.games),'partida','partidas')+'</small></div><strong>'+plural(Number(x.wins),'vitória','vitórias')+'</strong></div>').join(''):'<p class="tiny">Ninguém terminou uma partida online ainda. Jogue um Duelo e estreie o placar.</p>';}
+async function refreshRooms(){if(!user)return;const {data:members}=await db.from('room_players').select('room_id').eq('user_id',user.id);const ids=(members||[]).map(x=>x.room_id);if(!ids.length){$('roomList').innerHTML='<div class="tiny">Você ainda não entrou em nenhuma sala.</div>';return;}const {data:rooms,error}=await db.from('rooms').select('id,code,status,created_at').in('id',ids).order('created_at',{ascending:false}).limit(10);if(error){say('roomsMsg',error.message);return;}$('roomList').innerHTML=(rooms||[]).map(r=>'<div class="item"><div class="meta"><strong>Sala '+escapeHtml(r.code)+'</strong><small>'+({waiting:'Aguardando jogadores',playing:'Em andamento',finished:'Encerrada'}[r.status]||'')+'</small></div><span class="row"><button class="small" data-open-room="'+r.id+'">Abrir</button><button class="small danger" data-close-room="'+r.id+'">Encerrar</button></span></div>').join('')+'<button class="danger" id="closeAllBtn">Encerrar todas as salas da lista</button>';$('closeAllBtn').onclick=async()=>{if(!confirm('Encerrar todas as salas da lista?'))return;for(const r of rooms){const {error}=await db.rpc('close_room',{p_room_id:r.id});if(error){say('roomsMsg',error.message);break;}}refreshRooms();};document.querySelectorAll('[data-close-room]').forEach(b=>b.onclick=()=>closeRoom(b.dataset.closeRoom));document.querySelectorAll('[data-open-room]').forEach(b=>b.onclick=()=>openRoom(b.dataset.openRoom));}
 $('connection').textContent='Serviço online';db.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;await enterApp();}});db.auth.onAuthStateChange((_event,session)=>{if(session&& !user){user=session.user;enterApp();}});
 </script>
 </body></html>
