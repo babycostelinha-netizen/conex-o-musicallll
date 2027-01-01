@@ -34,6 +34,11 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 .list{margin-top:10px}.item{padding:12px 0;border-bottom:2px solid #24102b40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.item .meta{min-width:0}.item strong{display:block}.item small{color:var(--muted)}
 .roomcode{font:400 clamp(64px,19vw,132px)/1.1 Cartaz,Impact,sans-serif;letter-spacing:.05em;color:var(--red);margin-top:16px}.gamebar{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.gamebar>div{flex:1;min-width:220px}.notice{color:#9c1508;font-weight:700;min-height:22px;margin:12px 0}.online{color:var(--green);font-weight:700}.offline{color:#9c1508;font-weight:700}
 @media(max-width:600px){.friends{grid-template-columns:1fr}.modes{grid-template-columns:1fr 1fr}.modes button{min-height:168px;padding:12px 13px}.modes svg{height:64px}.sidebar{margin-bottom:20px}.nav{width:100%;border-top:2px solid var(--ink);justify-content:space-between}}
+.appbar{max-width:940px;margin:0 auto 18px;padding:12px 14px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:3px}.appbar span{display:block;font-size:14px;color:var(--muted)}.appbar button{white-space:nowrap}
+@media(max-width:980px){.appbar{margin:0 20px 18px}}
+dialog{border:0;border-radius:4px;padding:20px;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#24102bcc}.dlghead{display:flex;align-items:center;gap:12px}
+.tabs{display:flex;gap:22px;border-bottom:2px solid var(--ink);margin:12px 0 4px}.tabs button{background:none;color:var(--ink);border-radius:0;padding:10px 0 8px;border-bottom:5px solid transparent}.tabs button.active{border-color:var(--red)}
+dialog ol{list-style:none;margin:0;padding:0}dialog li{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:2px solid #24102b22}dialog li strong{display:block}dialog li svg{flex:0 0 46px;height:46px;padding:10px;border-radius:3px;background:var(--green);fill:none;stroke:#fff6dc;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.warn{background:var(--sun);padding:12px;margin-top:12px;border-radius:3px}dialog .row{flex-wrap:wrap;margin-top:12px}
 /* Mesa de jogo: feltro verde com toca-discos. Cartas: folhas de partitura com lombada. */
 #view-game.active{position:fixed;inset:0;z-index:50;border:0;border-radius:0;padding:0;display:block;overflow:hidden;height:100vh;height:100dvh;background:#24102b}
 #view-game{--hh:clamp(165px,29vh,225px);--w0:clamp(74px,13.5vh,108px)}
@@ -118,6 +123,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 </head>
 <body>
 <header><div class="disc"><img src="img/logo.webp" width="480" height="480" alt=""></div><h1><span>Conexão</span><span>Musical</span></h1><div class="tag">O jogo de cartas das figuras musicais.</div><div id="connection" class="tiny">Conectando...</div></header>
+<div class="appbar" id="appBar"><div><strong>Deixe o jogo no seu celular</strong><span>Vira um ícone, igual a um aplicativo.</span></div><button id="installBtn">Ver como</button></div>
 <main>
 <section id="authView" class="auth">
 <h2 id="authTitle">Entrar</h2>
@@ -174,6 +180,13 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 </section>
 </div></div></section>
 </main>
+<dialog id="installDlg" aria-labelledby="installTitle"><div class="dlghead"><img src="img/favicon.png" width="48" height="48" alt=""><h2 id="installTitle">Colocar no celular</h2></div>
+<div class="tabs"><button data-os="ios">iPhone</button><button data-os="android">Android</button></div>
+<div id="inApp" class="warn hidden"><strong>Abra no navegador primeiro.</strong> Você abriu o link dentro de outro aplicativo, e por aqui não dá. Copie o link e cole no Safari (iPhone) ou no Chrome (Android).</div>
+<ol data-steps="ios"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H6v11h12V9h-2M12 14V3M8.5 6.5 12 3l3.5 3.5"/></svg><div><strong>Toque em Compartilhar</strong>No Safari, é o quadrado com a seta para cima. Se não aparecer, toque antes nos três pontinhos.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><div><strong>Adicionar à Tela de Início</strong>Role a lista para baixo até achar essa opção.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg><div><strong>Toque em Adicionar</strong>Pronto: a logo CM aparece junto dos seus aplicativos.</div></li></ol>
+<ol data-steps="android"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.5"/></svg><div><strong>Toque nos três pontinhos</strong>No Chrome, ficam no alto, do lado direito.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><div><strong>Adicionar à tela inicial</strong>Em alguns celulares aparece como "Instalar app".</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg><div><strong>Confirme</strong>Toque em Instalar ou Adicionar. A logo CM aparece junto dos seus aplicativos.</div></li></ol>
+<p class="tiny">Na primeira vez que abrir pelo ícone, pode ser preciso entrar na conta de novo.</p>
+<div class="row"><button id="installNow" class="hidden">Instalar agora</button><button id="copyLink" class="secondary">Copiar link</button><button id="installClose" class="secondary">Fechar</button></div></dialog>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://rzghsqhazaypdhghhfpw.supabase.co';
@@ -434,6 +447,17 @@ function plural(n,um,varios){return n+' '+(n===1?um:varios);}
 async function refreshPlacar(){const {data,error}=await db.rpc('scoreboard');if(error){$('placarList').textContent=error.code==='PGRST202'?'O placar está quase pronto. Volte daqui a pouco.':'Não deu para carregar o placar: '+error.message;return;}
 $('placarList').innerHTML=data?.length?data.map(x=>'<div class="item'+(x.user_id===user?.id?' me':'')+'"><span class="place">'+Number(x.place)+'</span><div class="meta"><strong>'+escapeHtml(x.display_name)+(x.user_id===user?.id?' (você)':'')+'</strong><small>'+plural(Number(x.games),'partida','partidas')+'</small></div><strong>'+plural(Number(x.wins),'vitória','vitórias')+'</strong></div>').join(''):'<p class="tiny">Ninguém terminou uma partida online ainda. Jogue um Duelo e estreie o placar.</p>';}
 async function refreshRooms(){if(!user)return;const {data:members}=await db.from('room_players').select('room_id').eq('user_id',user.id);const ids=(members||[]).map(x=>x.room_id);if(!ids.length){$('roomList').innerHTML='<div class="tiny">Você ainda não entrou em nenhuma sala.</div>';return;}const {data:rooms,error}=await db.from('rooms').select('id,code,status,created_at').in('id',ids).order('created_at',{ascending:false}).limit(10);if(error){say('roomsMsg',error.message);return;}$('roomList').innerHTML=(rooms||[]).map(r=>'<div class="item"><div class="meta"><strong>Sala '+escapeHtml(r.code)+'</strong><small>'+({waiting:'Aguardando jogadores',playing:'Em andamento',finished:'Encerrada'}[r.status]||'')+'</small></div><span class="row"><button class="small" data-open-room="'+r.id+'">Abrir</button><button class="small danger" data-close-room="'+r.id+'">Encerrar</button></span></div>').join('')+'<button class="danger" id="closeAllBtn">Encerrar todas as salas da lista</button>';$('closeAllBtn').onclick=async()=>{if(!confirm('Encerrar todas as salas da lista?'))return;for(const r of rooms){const {error}=await db.rpc('close_room',{p_room_id:r.id});if(error){say('roomsMsg',error.message);break;}}refreshRooms();};document.querySelectorAll('[data-close-room]').forEach(b=>b.onclick=()=>closeRoom(b.dataset.closeRoom));document.querySelectorAll('[data-open-room]').forEach(b=>b.onclick=()=>openRoom(b.dataset.openRoom));}
+// Ícone no celular: instala direto quando o navegador deixa; senão mostra o passo a passo.
+let installEvent=null;const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(UA)||(isIOS&&!/Safari\//.test(UA));
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('appBar').classList.add('hidden');
+function showOS(os){document.querySelectorAll('[data-os]').forEach(b=>b.classList.toggle('active',b.dataset.os===os));document.querySelectorAll('[data-steps]').forEach(x=>x.classList.toggle('hidden',x.dataset.steps!==os));}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('installNow').classList.remove('hidden');});
+addEventListener('appinstalled',()=>{$('appBar').classList.add('hidden');if($('installDlg').open)$('installDlg').close();});
+document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>showOS(b.dataset.os));
+$('installBtn').onclick=()=>{showOS(isIOS||!/Android/.test(UA)?'ios':'android');$('inApp').classList.toggle('hidden',!inApp);$('copyLink').textContent='Copiar link';$('installDlg').showModal();};
+$('installNow').onclick=async()=>{const e=installEvent;if(!e)return;installEvent=null;$('installNow').classList.add('hidden');e.prompt();await e.userChoice;};
+$('installClose').onclick=()=>$('installDlg').close();$('installDlg').onclick=e=>{if(e.target===$('installDlg'))$('installDlg').close();};
+$('copyLink').onclick=async()=>{const link=location.origin+location.pathname;try{await navigator.clipboard.writeText(link);$('copyLink').textContent='Link copiado';}catch{prompt('Copie o link:',link);}};
 $('connection').textContent='Serviço online';db.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;await enterApp();}});db.auth.onAuthStateChange((_event,session)=>{if(session&& !user){user=session.user;enterApp();}});
 </script>
 </body></html>
