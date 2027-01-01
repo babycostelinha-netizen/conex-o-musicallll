@@ -75,7 +75,7 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 .card{--w:92px;--paper:#fff6dc;--fg:#1a1d33;position:relative;display:flex;width:var(--w);height:calc(var(--w)*1.46);flex:0 0 var(--w);border-radius:calc(var(--w)*.07);overflow:hidden;background:var(--paper);color:var(--fg);box-shadow:-3px 6px 14px #0008;user-select:none}
 .card.act{--paper:#1a1d33;--fg:#fff6dc}
 .card .spine{flex:0 0 29%;background:var(--ink);color:var(--on,#fff);display:flex;flex-direction:column;align-items:center;gap:calc(var(--w)*.05);padding:calc(var(--w)*.06) 0;overflow:hidden}
-.card .spine b{font-family:Cartaz,Impact,sans-serif;font-weight:400;font-size:calc(var(--w)*.21);line-height:1.08;text-align:center;font-variant-numeric:tabular-nums}.card .spine b u{display:block;text-decoration:none;border-top:calc(var(--w)*.02) solid;margin-top:1px;padding-top:1px}
+.card .spine b{font-family:Cartaz,Impact,sans-serif;font-weight:400;font-size:calc(var(--w)*.21);line-height:1.08;text-align:center;font-variant-numeric:tabular-nums}.card.fig .spine b{font-size:calc(var(--w)*.27)}
 .card .spine span{writing-mode:vertical-rl;rotate:180deg;margin-top:auto;font-weight:800;font-size:calc(var(--w)*.105);letter-spacing:.04em;white-space:nowrap}
 .card .sheet{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 .card .art{flex:1;min-height:0;display:grid;place-items:center;color:var(--ink);position:relative}
@@ -90,7 +90,8 @@ main{max-width:980px;margin:auto;padding:0 20px 60px}.auth{max-width:430px}.mute
 .hand .card.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:scale(.95)}60%{transform:translateY(-12px) scale(1.2)}}
 .hand .card.fresh{animation:fresh .6s cubic-bezier(.2,.9,.3,1.1)}@keyframes fresh{from{translate:-28vw -52vh;rotate:-90deg;scale:.7}}
 .deal .hand .card,.deal .fan i{animation:dealt .5s backwards;animation-delay:calc(var(--i)*90ms)}@keyframes dealt{from{translate:0 -45vh;rotate:120deg;opacity:0}}
-@media(max-width:600px){#view-game{--hh:188px;--w0:82px}.logo2{font-size:17px;top:10px}.seat.top{top:52px;gap:18px}.seat.left{left:8px;top:52px}.seat.right{right:8px;top:52px}.crowd .fan{display:none}#drawCardBtn{left:14px;top:148px}#drawCardBtn .deck{width:50px}#topCard,#view-game .ring,.burst{top:41%}.hand{padding:30px 14px 28px}.me{display:none}#playCardsBtn{right:12px;bottom:calc(var(--hh) + 2px);font-size:16px;padding:12px 18px}.turn{left:12px;translate:none;bottom:calc(var(--hh) + 6px)}.goal{bottom:calc(var(--hh) + 58px)}#view-game .notice{bottom:calc(var(--hh) + 94px);font-size:13px}}
+@media(min-width:601px) and (max-width:1000px) and (orientation:portrait){#view-game .ring{width:44vw}#drawCardBtn{top:14%}.crowd .fan{display:none}}
+@media(max-width:600px){#view-game{--hh:188px;--w0:82px}.logo2{font-size:17px;top:10px}.seat.top{top:52px;gap:18px}.seat.left{left:8px;top:52px}.seat.right{right:8px;top:52px}.crowd .fan{display:none}#drawCardBtn{left:14px;top:148px}#drawCardBtn .deck{width:50px}#topCard,#view-game .ring,.burst{left:58%;top:40%}#view-game .ring{width:min(58vw,37vh)}.hand{padding:30px 14px 28px}.me{display:none}#playCardsBtn{right:12px;bottom:calc(var(--hh) + 2px);font-size:16px;padding:12px 18px}.turn{left:12px;translate:none;bottom:calc(var(--hh) + 6px)}.goal{bottom:calc(var(--hh) + 58px)}#view-game .notice{bottom:calc(var(--hh) + 94px);font-size:13px}}
 @media(prefers-reduced-motion:reduce){#view-game *{animation:none!important}}
 /* Partida rápida */
 .searching .note{width:150px;animation:spin 3s linear infinite}.searching .clock{font:400 84px/1 Cartaz,Impact,sans-serif;margin:10px 0 4px;font-variant-numeric:tabular-nums}
@@ -185,7 +186,7 @@ function art(c){
   if(c.type==='draw')return svg('<g stroke="none" font-family="Georgia,serif" font-weight="900" font-size="44" text-anchor="middle"><text x="30" y="38">'+Number(c.amount)+'</text><text x="30" y="74">4</text></g>');
   return svg('<circle cx="30" cy="40" r="14"/>');
 }
-function cardHTML(c,selected=false){const act=ACTIONS[c.type],v=Number(c.value)||0,f=dur(v).split('/'),tag=act?escapeHtml(c.type==='draw'?'+'+c.amount:TAG[c.type]):f[1]?f[0]+'<u>'+f[1]+'</u>':f[0];
+function cardHTML(c,selected=false){const act=ACTIONS[c.type],v=Number(c.value)||0,f=dur(v).split('/'),tag=act?escapeHtml(c.type==='draw'?'+'+c.amount:TAG[c.type]):f[1]||f[0];
 return '<div class="card '+(act?'act':'fig')+(selected?' selected':'')+'" style="--ink:'+ink(c)+(act?';--on:#1a1d33':'')+'" data-card="'+escapeHtml(c.uid)+'" title="'+escapeHtml(c.name)+'"><div class="spine"><b>'+tag+'</b><span>'+escapeHtml((c.name||'Carta').replace('COMPASSO ','').replace('SIGNO','SEGNO'))+'</span></div><div class="sheet"><div class="art">'+art(c)+'</div>'+(act?'<div class="desc">'+act+(c.type==='draw'?' '+escapeHtml(c.amount):'')+'</div>':'<div class="meter"><i style="width:'+v*100+'%"></i></div>')+'</div></div>';}
 async function loadProfile(){const {data,error}=await db.from('profiles').select('*').eq('id',user.id).single();if(error)throw error;profile=data;$('myName').textContent=data.display_name;$('myHandle').textContent='@'+data.username;}
 function authUI(on){$('authView').classList.toggle('hidden',on);$('appView').classList.toggle('hidden',!on);}
