@@ -113,17 +113,14 @@ dialog ol{list-style:none;margin:0;padding:0}dialog li{display:flex;gap:14px;ali
 .coach .secondary{color:#1c0f3a}.coach-btns{display:flex;gap:8px;flex-wrap:wrap}.coach{position:absolute;right:3%;top:20%;width:min(300px,26vw);z-index:7;background:#fff6dc;color:#1c0f3a;border-radius:3px;padding:14px 16px}.coach p{margin:0;font-size:17px;line-height:1.4}.coach-btns{margin-top:12px}
 .hand .card.hint:not(.selected){animation:nudge 1s ease-in-out infinite alternate;box-shadow:0 0 0 4px #ffd93b}@keyframes nudge{to{translate:0 -10px}}
 .teach .hand .card:not(.hint):not(.selected){filter:brightness(.6)}.teach #playCardsBtn:not(:disabled){animation:pulse .9s infinite}
-@media(max-width:1000px){.coach .tface{width:44px;height:44px}.coach{left:10px;right:10px;top:48px;width:auto;display:flex;align-items:center;gap:12px;padding:10px 12px}.coach p{flex:1;font-size:15px;line-height:1.35}.coach-btns{margin-top:0}.coach-btns{flex-direction:column;gap:6px}.coach-btns button{padding:7px 10px}.teach .seat.top{display:none}}
+@media(max-width:1000px){.coach{left:10px;right:10px;top:48px;width:auto;display:flex;align-items:center;gap:12px;padding:10px 12px}.coach p{flex:1;font-size:15px;line-height:1.35}.coach-btns{margin-top:0}.coach-btns{flex-direction:column;gap:6px}.coach-btns button{padding:7px 10px}.teach .seat.top{display:none}}
 /* Quem perde: o disco para, a luz cai e as cartas despencam da mão. */
 .lost .fx{filter:saturate(.35) brightness(.5)}.lost .hand{pointer-events:none}.gone .hand{visibility:hidden}.lost .info{display:none}
 .lost .hand .card{animation:drop 1s cubic-bezier(.5,0,.9,.5) forwards;animation-delay:calc(500ms + var(--i)*90ms)}@keyframes drop{25%{transform:rotate(calc(var(--r)*-1 + 6deg)) translateY(-10px)}100%{transform:translateY(calc(var(--hh) + 60px)) rotate(70deg)}}
 .lost #topCard{transition:transform 1.2s 1.1s cubic-bezier(.3,1.6,.6,1);transform:rotate(-22deg) translateY(10px)}
 .banner.sad.show{color:#fff6dc;animation:sad 3.6s ease-in forwards}@keyframes sad{0%{opacity:0;translate:0 -50vh}14%{opacity:1;translate:0 0;rotate:0deg}20%{translate:0 -14px}26%{translate:0 0}40%{rotate:0deg}50%{rotate:9deg}56%{rotate:6deg}62%,82%{rotate:7deg;translate:0 0;opacity:1}100%{rotate:24deg;translate:0 70vh;opacity:0}}
-/* Tutores e revisão. */
-.tface{flex:0 0 auto;width:58px;height:58px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #ffd93b;background:#5a3be8}.tface img,.tface svg{display:block;width:100%;height:100%;object-fit:cover}
-.tutors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tutors button{background:#1c0f3a;color:#fff;display:grid;justify-items:center;gap:8px;padding:14px 6px;text-align:center}.tutors button.active{background:#ffd93b;color:#1c0f3a}.tutors .tface{width:76px;height:76px}.tutors button.active .tface{box-shadow:0 0 0 3px #d81b82}.tutors small{font-weight:400;font-size:12px}
-.coach{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.coach-btns{grid-column:1/-1}
-#reviewDlg{width:min(560px,calc(100vw - 20px))}.rv-say{display:flex;gap:14px;align-items:flex-start;min-height:92px}.rv-say .tface{width:76px;height:76px}.rv-say p{margin:4px 0 0}
+/* Revisão. */
+#reviewDlg{width:min(560px,calc(100vw - 20px))}#rvText{margin:8px 0 0;min-height:48px}
 .rv-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}.rv-row>div{min-width:0}.rv-row small{display:block;margin-bottom:5px;color:var(--muted)}.rv-cards{display:flex;flex-wrap:wrap;gap:5px}.rv-cards .card{--w:58px;box-shadow:0 2px 6px #0005}.rv-best{border-left:5px solid #067a9c;padding-left:10px}
 .badge{display:inline-block;font:400 22px/1 Cartaz,Impact,sans-serif;padding:7px 12px;border-radius:3px;color:#fff;background:var(--bg)}.rv-score{font:400 74px/1 Cartaz,Impact,sans-serif;color:#d81b82}.rv-list{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;margin:10px 0}.rv-list span{display:flex;justify-content:space-between;border-bottom:3px solid var(--bg);padding:3px 0}
 .rv-dots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}.rv-dots button{width:24px;height:24px;padding:0;border-radius:50%;background:var(--bg)}.rv-dots button.on{box-shadow:0 0 0 3px #fff,0 0 0 6px #1c0f3a}.rv-nav button{flex:1}
@@ -132,8 +129,8 @@ dialog ol{list-style:none;margin:0;padding:0}dialog li{display:flex;gap:14px;ali
 .bubble{position:absolute;z-index:13;background:#fff;color:#1c0f3a;font:400 24px/1 Cartaz,Impact,sans-serif;padding:10px 14px;border-radius:14px;translate:-50% 0;white-space:nowrap;pointer-events:none;animation:bub 2.6s ease-out forwards}@keyframes bub{0%{opacity:0;scale:.4}10%{opacity:1;scale:1.12}18%,80%{opacity:1;scale:1}100%{opacity:0;transform:translateY(-16px)}}
 .teach #reactBtn,.lost #reactBtn.off{display:none}
 @media(max-width:600px){#reactBtn{right:auto;left:14px;bottom:auto;top:264px;padding:8px 11px;font-size:13px}}
-dialog .tutors{margin-top:14px}#view-game:has(#endBtns:not(.hidden)) .info{display:none}
-@media(max-width:1000px){.coach{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:9px 10px}.coach-btns{grid-column:auto;margin:0}.coach p{font-size:14.5px;line-height:1.3}#coachAgain{display:none}.coach .tface{position:relative;overflow:visible;cursor:pointer}.coach .tface>*{border-radius:50%}.coach .tface:after{content:"♪";position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:#d81b82;color:#fff;font:700 13px/20px Texto,sans-serif;text-align:center}}
+#view-game:has(#endBtns:not(.hidden)) .info{display:none}
+@media(max-width:1000px){.coach{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 10px}.coach-btns{grid-column:auto;margin:0}.coach p{font-size:14.5px;line-height:1.3}}
 @media(max-width:600px){.teach #drawCardBtn{top:166px}.teach #topCard,.teach .ring,#view-game.teach .ring,.teach .burst{top:43%}}
 </style>
 </head>
@@ -163,8 +160,7 @@ dialog .tutors{margin-top:14px}#view-game:has(#endBtns:not(.hidden)) .info{displ
 <div class="content">
 <section class="view active" id="view-home"><h2>Jogar agora</h2>
 <div class="modes"><button data-queue="duelo"><svg viewBox="0 0 60 80" fill="#ffd93b" aria-hidden="true"><ellipse cx="22" cy="64" rx="14" ry="9.5" transform="rotate(-24 22 64)"/><path d="M32.2 7h3.6v52h-3.6z"/><path d="M34 6.0c1 9 19 12 14 29 0-9-7-13-14-15z"/></svg><b>Duelo</b>2 jogadores</button><button data-queue="mesa"><svg viewBox="0 0 60 80" fill="#d81b82" aria-hidden="true"><ellipse cx="22" cy="64" rx="14" ry="9.5" transform="rotate(-24 22 64)"/><path d="M32.2 7h3.6v52h-3.6z"/><path d="M34 6.0c1 9 19 12 14 29 0-9-7-13-14-15z"/><path d="M34 16.5c1 9 19 12 14 29 0-9-7-13-14-15z"/><path d="M34 27.0c1 9 19 12 14 29 0-9-7-13-14-15z"/></svg><b>Mesa</b>até 4 jogadores</button></div>
-<div class="train"><div><h3>Treinar sozinho</h3><p>Contra o Maestro, o adversário do computador. Escolha a fase.</p></div><div class="levels"><button data-practice="facil"><b>Fácil</b><span data-record="facil"></span></button><button data-practice="medio"><b>Média</b><span data-record="medio"></span></button><button data-practice="dificil"><b>Difícil</b><span data-record="dificil"></span></button></div><button class="secondary" data-practice="aula">Aprender a jogar</button>
-<h3>Seu tutor</h3><p>Ele explica a aula e revisa suas partidas.</p><div class="tutors" data-tutors></div><div id="voiceBox" class="hidden"><label for="voicePick">Voz</label><select id="voicePick"></select></div></div>
+<div class="train"><div><h3>Treinar sozinho</h3><p>Contra o Maestro, o adversário do computador. Escolha a fase.</p></div><div class="levels"><button data-practice="facil"><b>Fácil</b><span data-record="facil"></span></button><button data-practice="medio"><b>Média</b><span data-record="medio"></span></button><button data-practice="dificil"><b>Difícil</b><span data-record="dificil"></span></button></div><button class="secondary" data-practice="aula">Aprender a jogar</button></div>
 <div class="friends"><div><h3>Chamar alguém</h3><p>Crie uma sala e mande o código.</p><button id="createRoomBtn">Criar sala</button></div>
 <div><h3>Recebeu um código?</h3><p>Digite aqui para entrar na sala.</p><div class="row"><input id="joinCode" maxlength="6" placeholder="Código da sala" aria-label="Código da sala"><button id="joinRoomBtn">Entrar</button></div></div></div>
 <p class="rule">Na sua vez, junte figuras até somar uma semibreve, ou use uma carta de ação. Quem ficar sem cartas primeiro ganha.</p>
@@ -194,14 +190,14 @@ dialog .tutors{margin-top:14px}#view-game:has(#endBtns:not(.hidden)) .info{displ
 <div class="banner" id="banner"></div>
 <canvas id="party"></canvas>
 <button id="reactBtn">Reagir</button><div class="reactions hidden" id="reactions"></div>
-<div class="coach hidden" id="coach"><div class="tface" data-tutor-face></div><p id="coachText" role="status"></p><div class="coach-btns"><button class="small" id="coachNext">Continuar</button><button class="small secondary" id="coachAgain">Ouvir</button></div></div>
+<div class="coach hidden" id="coach"><p id="coachText" role="status"></p><div class="coach-btns"><button class="small" id="coachNext">Continuar</button></div></div>
 </section>
 </div></div></section>
 </main>
-<dialog id="reviewDlg" aria-label="Revisão da partida"><div class="rv-say"><div class="tface" data-tutor-face></div><div><strong id="rvName"></strong><p id="rvText" role="status"></p></div></div>
+<dialog id="reviewDlg" aria-label="Revisão da partida"><h2>Revisão da partida</h2><p id="rvText" role="status"></p>
 <div id="rvBody"></div><div class="rv-dots" id="rvDots"></div>
 <div class="row rv-nav"><button class="secondary" id="rvPrev">Anterior</button><button id="rvNext">Próxima</button></div>
-<div class="row"><button class="secondary small" id="rvHear">Ouvir</button><button class="secondary small" id="rvTutor">Trocar tutor</button><button class="secondary small" id="rvClose">Fechar</button></div><div class="tutors hidden" id="rvTutors" data-tutors></div></dialog>
+<div class="row"><button class="secondary small" id="rvClose">Fechar</button></div></dialog>
 <dialog id="installDlg" aria-labelledby="installTitle"><div class="dlghead"><img src="img/favicon.png" width="48" height="48" alt=""><h2 id="installTitle">Colocar no celular</h2></div>
 <div class="tabs"><button data-os="ios">iPhone</button><button data-os="android">Android</button></div>
 <div id="inApp" class="warn hidden"><strong>Abra no navegador primeiro.</strong> Você abriu o link dentro de outro aplicativo, e por aqui não dá. Copie o link e cole no Safari (iPhone) ou no Chrome (Android).</div>
@@ -295,7 +291,7 @@ try{muted=localStorage.getItem('cm_mudo')==='1';}catch{}
 function unlockAudio(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume();}catch{}}
 for(const ev of ['pointerdown','click','touchend'])document.addEventListener(ev,unlockAudio,{passive:true});
 function paintSound(){$('soundBtn').textContent=muted?'Sem som':'Com som';}
-paintSound();$('soundBtn').onclick=()=>{muted=!muted;try{localStorage.setItem('cm_mudo',muted?'1':'0');}catch{}if(muted)hush();paintSound();};
+paintSound();$('soundBtn').onclick=()=>{muted=!muted;try{localStorage.setItem('cm_mudo',muted?'1':'0');}catch{}paintSound();};
 function tone(type,f0,f1,at,len,vol){const t=audio.currentTime+at,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len+.05);}
 function boom(){if(muted||audio?.state!=='running')return;tone('sine',150,38,0,.5,.55);const len=.9,b=audio.createBuffer(1,audio.sampleRate*len,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const k=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-k,3)*(k>.25&&Math.random()>.93?1.6:.6);}
 const n=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();n.buffer=b;f.type='lowpass';f.frequency.value=2600;g.gain.value=.35;n.connect(f).connect(g).connect(audio.destination);n.start();}
@@ -442,18 +438,7 @@ function judge(m){const hand=m.hand,figs=hand.filter(isFig),acts=hand.filter(c=>
   if(free){const low=Math.min(...figs.map(c=>c.value));return used[0].value===low?R('otima','trava'):R('boa','livre',figs.filter(c=>c.value===low).slice(0,1));}
   const miss=best.length-used.length;if(miss<=0)return used.length>1?R('otima','maximo'):R('boa','unica');return miss===1?R('quase','maisCartas',best):R('deslize','maisCartas',best);}
 //</motor>
-// Tutores. Vovô é o dono do jogo; os outros dois são personagens inventados.
-const FACE=(skin,hair,extra,bg)=>'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="'+bg+'"/>'+extra.back+'<path d="M14 100c2-22 18-28 36-28s34 6 36 28z" fill="'+extra.shirt+'"/><path d="M41 62h18v14q-9 8-18 0z" fill="'+skin+'"/><ellipse cx="50" cy="45" rx="21" ry="25" fill="'+skin+'"/>'+hair+'<circle cx="42" cy="46" r="2.6" fill="#1c0f3a"/><circle cx="58" cy="46" r="2.6" fill="#1c0f3a"/>'+extra.front+'</svg>';
-const TUTORS={
- vovo:{name:'Vovô',man:true,about:'O dono do jogo',intro:'Oi! Eu sou o dono do Conexão Musical, fui eu que inventei esse jogo. Vou te ensinar a jogar, é rapidinho.',pitch:.96,rate:.97,face:'<img src="img/vovo.webp" alt="" width="512" height="512">',
-  hi:['Senta aqui, vamos olhar essa partida juntos.','Partida boa de rever. Vem comigo.'],otima:['Assim que eu gosto!','Jogada de mestre!','Que beleza!'],boa:['Muito bem.','Certinho.','Boa jogada.'],quase:['Quase, hein!','Faltou pouco.'],deslize:['Calma, olha de novo.','Aqui dava para fazer melhor.'],erro:['Opa, essa escapou.','Essa aqui a gente aprende.'],end:{alta:'Jogou bonito. Já pode me desafiar!',media:'Está no caminho. Mais umas partidas e ninguém te segura.',baixa:'Todo mundo começa assim. Joga outra que eu te ajudo.'}},
- maestro:{name:'Maestro',man:true,about:'Exigente e direto',intro:'Eu sou o Maestro. Preste atenção, que a aula é curta.',pitch:.94,rate:1,face:FACE('#e9b48c','<path d="M28 44C24 16 76 16 72 44 66 30 34 30 28 44z" fill="#d9d4e6"/>',{back:'',shirt:'#1c0f3a',front:'<path d="M40 55q5-5 10 0 5-5 10 0-5 6-10 2-5 4-10-2z" fill="#d9d4e6"/><path d="M44 76l6 4 6-4v9l-6-4-6 4z" fill="#d81b82"/>'},'#067a9c'),
-  hi:['Partitura na mesa. Vamos à análise.','Atenção. Compasso por compasso.'],otima:['Impecável.','Execução perfeita.'],boa:['Correto.','Aceitável.'],quase:['Desafinou um pouco.','Faltou precisão.'],deslize:['Fora do tempo.','Estude este trecho.'],erro:['Não, não, não.','Do começo, por favor.'],end:{alta:'Digno de concerto.',media:'Há talento. Falta ensaio.',baixa:'Mais estudo. Volte para a aula se precisar.'}},
- lia:{name:'Lia',about:'Animada, torce por você',intro:'Oi, eu sou a Lia! Vou te ensinar a jogar, é bem facinho!',pitch:1.05,rate:1.03,face:FACE('#8d5536','<path d="M27 46C20 14 80 14 73 46 68 30 32 30 27 46z" fill="#1c0f3a"/>',{back:'<circle cx="26" cy="30" r="16" fill="#1c0f3a"/><circle cx="74" cy="30" r="16" fill="#1c0f3a"/>',shirt:'#ffd93b',front:'<path d="M41 55q9 10 18 0z" fill="#fff"/><path d="M27 42q23-20 46 0" fill="none" stroke="#ffd93b" stroke-width="5"/>'},'#d81b82'),
-  hi:['Bora rever! Tô curiosa!','Oba, revisão! Vamos lá!'],otima:['Arrasou!','Uau, que jogada!'],boa:['Isso aí!','Boa!'],quase:['Ai, foi por pouco!','Quase perfeita!'],deslize:['Ops, dava para brilhar mais aqui!','Hum, tinha coisa melhor!'],erro:['Ih, essa passou batido!','Eita! Mas tudo bem!'],end:{alta:'Você está voando! Orgulho!',media:'Tá ficando muito bom! Mais uma?',baixa:'Não desanima! A próxima é sua!'}}};
-let tutorId='vovo';try{tutorId=localStorage.getItem('cm_tutor')||'vovo';}catch{}if(!Object.hasOwn(TUTORS,tutorId))tutorId='vovo';
-const tutor=()=>TUTORS[tutorId],oneOf=(a,k)=>a[k%a.length];
-function paintTutor(){document.querySelectorAll('[data-tutor-face]').forEach(x=>x.innerHTML=tutor().face);document.querySelectorAll('[data-tutors]').forEach(box=>{box.innerHTML=Object.entries(TUTORS).map(([id,t])=>'<button data-tutor="'+id+'" class="'+(id===tutorId?'active':'')+'" aria-pressed="'+(id===tutorId)+'"><span class="tface">'+t.face+'</span><span>'+t.name+'<br><small>'+t.about+'</small></span></button>').join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{tutorId=b.dataset.tutor;try{localStorage.setItem('cm_tutor',tutorId);}catch{}paintTutor();if($('reviewDlg').open){$('rvTutors').classList.add('hidden');paintReview();}else if(!muted)speak(oneOf(tutor().hi,0));});});}
+const REVIEW={otima:['Muito bom!','Jogada excelente!'],boa:['Boa jogada.','Certo.'],quase:['Quase.','Faltou pouco.'],deslize:['Dava para fazer melhor.','Veja de novo.'],erro:['Essa escapou.','Aqui tinha coisa melhor.'],end:{alta:'Você jogou muito bem. Veja jogada por jogada.',media:'Boa partida. Veja onde dava para gastar mais cartas.',baixa:'Veja onde dava para gastar mais cartas. Na próxima sai melhor.'}},oneOf=(a,k)=>a[k%a.length];
 // Cada jogada sua fica anotada aqui até a próxima partida.
 let gameLog={room:null,over:false,moves:[]};
 const snapshot=play=>({hand:[...myHand],target:Number(gameState.target_value),rival:Math.min(...seats.filter(m=>m.user_id!==myId()).map(m=>counts[m.user_id]??12)),play});
@@ -465,45 +450,31 @@ function explain(j,m){const b=j.best?listCards(j.best):'',n=j.best?.length||0,u=
  bequadro:'O Bequadro te tirou do aperto na hora certa.',fermata:'A Fermata levou duas cartas embora.',ataque:'O adversário estava quase ganhando, e você atacou na hora certa.',apressada:'Dava para somar com '+b+' e guardar a ação para quando travasse.',acaoOk:'Funcionou. Só lembre de guardar as ações para quando não houver soma.',saida:'Sem soma possível, a carta de ação foi a saída certa.',
  trava:'Com a mesa livre, você deixou a figura mais curta que tinha. Fica difícil para o próximo somar.',livre:'Valeu. Uma dica: com a mesa livre, deixar uma figura curta, como '+b+', costuma travar o próximo jogador.'}[j.why];}
 let review=null;
-function openReview(){if(!gameLog.moves.length)return;const moves=gameLog.moves.map(m=>({...m,j:judge(m)}));review={moves,at:-1,score:Math.round(100*moves.reduce((t,m)=>t+GRADES[m.j.grade].pts,0)/moves.length)};paintTutor();$('rvTutors').classList.add('hidden');$('reviewDlg').showModal();paintReview();}
+function openReview(){if(!gameLog.moves.length)return;const moves=gameLog.moves.map(m=>({...m,j:judge(m)}));review={moves,at:-1,score:Math.round(100*moves.reduce((t,m)=>t+GRADES[m.j.grade].pts,0)/moves.length)};$('reviewDlg').showModal();paintReview();}
 const cardRow=cs=>'<div class="rv-cards">'+cs.map(c=>cardHTML(c)).join('')+'</div>';
-function paintReview(){const {moves,at,score}=review,t=tutor();let text,body;$('rvName').textContent=t.name;
- if(at<0){text=oneOf(t.hi,moves.length)+' '+t.end[score>=85?'alta':score>=65?'media':'baixa'];body='<div class="rv-row"><div><small>Aproveitamento</small><div class="rv-score">'+score+'%</div></div></div><div class="rv-list">'+Object.entries(GRADES).map(([k,g])=>'<span style="--bg:'+g.bg+'">'+g.name+'<strong>'+moves.filter(m=>m.j.grade===k).length+'</strong></span>').join('')+'</div>';}
+function paintReview(){const {moves,at,score}=review,t=REVIEW;let text,body;
+ if(at<0){text=t.end[score>=85?'alta':score>=65?'media':'baixa'];body='<div class="rv-row"><div><small>Aproveitamento</small><div class="rv-score">'+score+'%</div></div></div><div class="rv-list">'+Object.entries(GRADES).map(([k,g])=>'<span style="--bg:'+g.bg+'">'+g.name+'<strong>'+moves.filter(m=>m.j.grade===k).length+'</strong></span>').join('')+'</div>';}
  else{const m=moves[at],g=GRADES[m.j.grade];text=oneOf(t[m.j.grade],at)+' '+explain(m.j,m);body='<div class="rv-row"><span class="badge" style="--bg:'+g.bg+'">'+g.name+'</span><div>Jogada '+(at+1)+' de '+moves.length+'<br><small>'+(m.target?'A mesa pedia '+dur(m.target):'A mesa estava livre')+'</small></div></div><div class="rv-row"><div><small>'+(m.play?'Você jogou':'Você comprou uma carta')+'</small>'+(m.play?cardRow(m.j.used):'')+'</div>'+(m.j.best?.length?'<div class="rv-best"><small>'+(m.j.why==='livre'?'Outra ideia':'Melhor opção')+'</small>'+cardRow(m.j.best)+'</div>':'')+'</div>';}
  $('rvText').textContent=text;$('rvBody').innerHTML=body;$('rvDots').innerHTML=moves.map((m,i)=>'<button data-at="'+i+'" class="'+(i===at?'on':'')+'" style="--bg:'+GRADES[m.j.grade].bg+'" aria-label="Jogada '+(i+1)+', '+GRADES[m.j.grade].name+'"></button>').join('');$('rvDots').querySelectorAll('button').forEach(b=>b.onclick=()=>{review.at=Number(b.dataset.at);paintReview();});
- $('rvPrev').disabled=at<0;$('rvNext').textContent=at<0?'Ver jogadas':at===moves.length-1?'Voltar ao resumo':'Próxima';review.text=text;if(!muted)speak(text);}
-$('rvPrev').onclick=()=>{review.at--;paintReview();};$('rvNext').onclick=()=>{review.at=review.at===review.moves.length-1?-1:review.at+1;paintReview();};$('rvHear').onclick=()=>speak(review.text);$('rvTutor').onclick=()=>$('rvTutors').classList.toggle('hidden');$('rvClose').onclick=()=>$('reviewDlg').close();$('reviewDlg').addEventListener('close',hush);$('reviewBtn').onclick=openReview;
+ $('rvPrev').disabled=at<0;$('rvNext').textContent=at<0?'Ver jogadas':at===moves.length-1?'Voltar ao resumo':'Próxima';}
+$('rvPrev').onclick=()=>{review.at--;paintReview();};$('rvNext').onclick=()=>{review.at=review.at===review.moves.length-1?-1:review.at+1;paintReview();};$('rvClose').onclick=()=>$('reviewDlg').close();$('reviewBtn').onclick=openReview;
 // Aula: uma partida ensaiada, um conceito por vez.
 const LESSON=[
- {get say(){return tutor().intro;},get voz(){return tutor().intro;}},
- {voz:"Na mesa está uma semibreve. Ela vale um inteiro. Sua missão é somar o mesmo valor com as suas cartas.",say:'Na mesa está uma semibreve. Ela vale 1 inteiro. Sua missão é somar o mesmo valor com as suas cartas.'},
- {voz:"O número diz quantas cabem numa semibreve: duas mínimas, quatro semínimas, ou oito colcheias.",say:'O número diz quantas cabem numa semibreve: 2 mínimas, 4 semínimas, 8 colcheias.'},
- {voz:"Toque na mínima, a carta dois, e em duas semínimas, as cartas quatro. Metade, mais um quarto, mais um quarto. Depois toque em jogar.",say:'Toque na mínima (2) e em duas semínimas (4): metade, mais um quarto, mais um quarto. Depois toque em JOGAR.',pick:{minima:1,seminima:2}},
- {voz:"Sua última carta, a semínima, ficou na mesa. Agora o Maestro precisa somar um quarto.",say:'Sua última carta, a semínima, ficou na mesa. Agora o Maestro precisa somar 1/4.',bot:['colcheia','colcheia']},
- {voz:"Ele usou duas colcheias. Você não tem como somar um oitavo, então use uma carta de ação: o mais dois.",say:'Ele usou duas colcheias (8). Você não tem como somar 1/8, então use uma carta de ação: o +2.',pick:{plus2:1}},
- {voz:"O Maestro comprou duas cartas e perdeu a vez. Depois de uma ação, a mesa fica livre. Jogue a semínima, a carta quatro.",say:'O Maestro comprou 2 cartas e perdeu a vez. Depois de uma ação, a mesa fica livre. Jogue a semínima (4).',pick:{seminima:1}},
- {voz:"Vez do Maestro. Ele também tem uma semínima.",say:'Vez do Maestro. Ele também tem uma semínima.',bot:['seminima']},
- {voz:"Sua semifusa não soma um quarto. Quando não dá para jogar, toque no monte de cartas e compre uma.",say:'Sua semifusa (64) não soma 1/4. Quando não dá para jogar, toque no monte de cartas e compre uma.',draw:true},
- {voz:"Veio uma semínima, bem o que a mesa pede. Jogue!",say:'Veio uma semínima (4), bem o que a mesa pede. Jogue!',pick:{seminima:1}},
- {voz:"Olhe o Maestro gastando cinco cartas de uma vez. Uma colcheia, uma semicolcheia, uma fusa e duas semifusas também dão um quarto.",say:'Olhe o Maestro gastando cinco cartas de uma vez: 8 + 16 + 32 + 64 + 64 também dá 1/4.',bot:['colcheia','semicolcheia','fusa','semifusa','semifusa']},
- {voz:"A mesa pede a menor figura, e é a carta que sobrou na sua mão. Quem fica sem cartas primeiro ganha. Jogue!",say:'A mesa pede 1/64, a carta que sobrou na sua mão. Quem fica sem cartas primeiro ganha. Jogue!',pick:{semifusa:1}}];
+ {say:'Na mesa está uma semibreve. Ela vale 1 inteiro. Sua missão é somar o mesmo valor com as suas cartas.'},
+ {say:'O número diz quantas cabem numa semibreve: 2 mínimas, 4 semínimas, 8 colcheias.'},
+ {say:'Toque na mínima (2) e em duas semínimas (4): metade, mais um quarto, mais um quarto. Depois toque em JOGAR.',pick:{minima:1,seminima:2}},
+ {say:'Sua última carta, a semínima, ficou na mesa. Agora o Maestro precisa somar 1/4.',bot:['colcheia','colcheia']},
+ {say:'Ele usou duas colcheias (8). Você não tem como somar 1/8, então use uma carta de ação: o +2.',pick:{plus2:1}},
+ {say:'O Maestro comprou 2 cartas e perdeu a vez. Depois de uma ação, a mesa fica livre. Jogue a semínima (4).',pick:{seminima:1}},
+ {say:'Vez do Maestro. Ele também tem uma semínima.',bot:['seminima']},
+ {say:'Sua semifusa (64) não soma 1/4. Quando não dá para jogar, toque no monte de cartas e compre uma.',draw:true},
+ {say:'Veio uma semínima (4), bem o que a mesa pede. Jogue!',pick:{seminima:1}},
+ {say:'Olhe o Maestro gastando cinco cartas de uma vez: 8 + 16 + 32 + 64 + 64 também dá 1/4.',bot:['colcheia','semicolcheia','fusa','semifusa','semifusa']},
+ {say:'A mesa pede 1/64, a carta que sobrou na sua mão. Quem fica sem cartas primeiro ganha. Jogue!',pick:{semifusa:1}}];
 const LEVELS={facil:{name:'fácil',next:'medio'},medio:{name:'média',next:'dificil'},dificil:{name:'difícil'}};
 let record={};try{record=JSON.parse(localStorage.getItem('cm_fases'))||{};}catch{}
 function paintRecord(){document.querySelectorAll('[data-record]').forEach(el=>{const n=record[el.dataset.record]||0;el.textContent=n?plural(n,'vitória','vitórias'):'Sem vitórias';});}
 function winLevel(){record[practice.level]=(record[practice.level]||0)+1;try{localStorage.setItem('cm_fases',JSON.stringify(record));}catch{}paintRecord();}
-// Voz da aula: usa a voz em português do próprio aparelho.
-const synth=window.speechSynthesis;let speech=null;
-// Escolhe a voz em português mais natural do aparelho, de homem ou de mulher conforme o tutor.
-const MALE=/felipe|antonio|ant[oô]nio|daniel|donato|fabio|f[áa]bio|humberto|julio|j[úu]lio|nicolau|valerio|ricardo|thiago|joaquim|duarte|cristiano|\bmale\b|masculin/i,FEMALE=/luciana|fernanda|francisca|maria|thalita|brenda|elza|giovanna|leila|leticia|let[íi]cia|manuela|yara|camila|vit[óo]ria|joana|catarina|raquel|female|feminin/i,RICH=/natural|neural|premium|enhanced|aprimorad|online|siri|google/i;
-let voiceName='';try{voiceName=localStorage.getItem('cm_voz')||'';}catch{}
-const ptVoices=()=>(synth?.getVoices()||[]).filter(x=>/^pt/i.test(x.lang));
-function ptVoice(){const all=ptVoices(),chosen=all.find(x=>x.name===voiceName);if(chosen)return chosen;const man=tutor().man,score=v=>(/br/i.test(v.lang)?8:0)+((man?MALE:FEMALE).test(v.name)?4:0)-((man?FEMALE:MALE).test(v.name)?1:0)+(RICH.test(v.name)?3:0);return all.sort((a,b)=>score(b)-score(a))[0];}
-function paintVoices(){const all=ptVoices(),box=$('voiceBox');box.classList.toggle('hidden',all.length<2);$('voicePick').innerHTML='<option value="">Automática, combina com o tutor</option>'+all.map(v=>'<option'+(v.name===voiceName?' selected':'')+' value="'+escapeHtml(v.name)+'">'+escapeHtml(v.name.replace(/^Microsoft /,'').replace(/ - Portuguese.*$/i,''))+'</option>').join('');}
-synth?.addEventListener?.('voiceschanged',paintVoices);
-function hush(){speech=null;try{synth?.cancel();}catch{}}
-function speak(text){text=text.replace(/\b1\/(2|4|8|16|32|64)\b/g,(_,n)=>({2:'meio',4:'um quarto',8:'um oitavo',16:'um dezesseis avos',32:'um trinta e dois avos',64:'um sessenta e quatro avos'}[n])).replace(/\+(\d)/g,'mais $1');hush();const vs=synth?.getVoices()||[],v=ptVoice();if(!synth||(vs.length&&!v))return;// Uma frase de cada vez, com respiro entre elas.
-const parts=text.match(/[^.!?]+[.!?]*/g).map(x=>x.trim()).filter(Boolean),token={};speech=token;const say=k=>{if(speech!==token)return;if(k>=parts.length){speech=null;return;}const u=new SpeechSynthesisUtterance(parts[k]);u.lang='pt-BR';if(v)u.voice=v;u.rate=tutor().rate;u.pitch=v&&RICH.test(v.name)?1:tutor().pitch;token.u=u;u.onend=()=>setTimeout(()=>say(k+1),170);u.onerror=()=>{if(speech===token)speech=null;};try{synth.speak(u);}catch{speech=null;}};say(0);}
-synth?.getVoices();
 const BOT='maestro';let practice=null,botTimer=null;
 const myId=()=>practice?'eu':user?.id;
 const lesson=()=>practice?.aula?LESSON[practice.step]:null;
@@ -515,15 +486,12 @@ authUI(true);showView('game');showPractice();paintLesson();}
 function showPractice(){const g=practice;if(!g)return;gameState={room_id:g.id,discard_pile:g.discard,current_turn:g.turn,direction:g.direction,status:g.status,updated_at:g.n,target_value:g.target,draw_count:g.draw.length};myHand=g.hands.eu;seats=g.order.map((user_id,i)=>({user_id,seat:i+1}));counts=Object.fromEntries(g.order.map(p=>[p,g.hands[p].length]));selectedCards=selectedCards.filter(uid=>myHand.some(c=>c.uid===uid));renderGame();
 if(g.status==='playing'&&!g.aula&&g.turn===BOT)botLater(1100+Math.random()*700,()=>{const before=g.hands[BOT].length,pick=maestroPick(g,BOT,SKILL[g.level]);if(pick)practicePlay(g,BOT,pick);if(pick&&g.discard.at(-1).type==='draw')showReaction(BOT,4);else if(!pick&&Math.random()<.3)showReaction(BOT,1);if(pick);else practiceDraw(g,BOT);say('gameMsg',pick?'Maestro jogou '+(before-g.hands[BOT].length)+(pick.length>1?' cartas.':' carta.'):g.turn===BOT?'Maestro comprou uma carta.':'Maestro comprou uma carta e passou a vez.');showPractice();});}
 function botLater(ms,fn){const g=practice;clearTimeout(botTimer);botTimer=setTimeout(()=>{if(practice===g)fn();},ms);}
-function paintLesson(){const st=lesson();$('coach').classList.toggle('hidden',!st||practice.status!=='playing');if(!st||practice.status!=='playing'){hush();return;}$('coachText').textContent=st.say;$('coachNext').classList.toggle('hidden',!!(st.pick||st.draw||st.bot));$('coachAgain').classList.toggle('hidden',!synth);if(!muted)speak(st.voz);
-// O Maestro espera a fala terminar antes de jogar (no máximo 12 segundos).
-if(st.bot)afterSpeech(()=>{const left=[...practice.hands[BOT]],uids=st.bot.map(id=>left.splice(left.findIndex(c=>c.id===id),1)[0].uid);practicePlay(practice,BOT,uids);showPractice();botLater(2200,nextLesson);});}
-function afterSpeech(fn,t0=0){const first=!t0;t0||=Date.now();botLater(first?2600:300,()=>{if(speech&&Date.now()-t0<12000)afterSpeech(fn,t0);else fn();});}
+function paintLesson(){const st=lesson();$('coach').classList.toggle('hidden',!st||practice.status!=='playing');if(!st||practice.status!=='playing')return;$('coachText').textContent=st.say;$('coachNext').classList.toggle('hidden',!!(st.pick||st.draw||st.bot));
+if(st.bot)botLater(2600,()=>{const left=[...practice.hands[BOT]],uids=st.bot.map(id=>left.splice(left.findIndex(c=>c.id===id),1)[0].uid);practicePlay(practice,BOT,uids);showPractice();botLater(2200,nextLesson);});}
 function nextLesson(){if(!practice?.aula)return;practice.step++;showPractice();paintLesson();}
 function practiceMove(fn,msg){try{fn();}catch(e){say('gameMsg',e.message);return;}selectedCards=[];say('gameMsg',practice.aula?'':msg());if(practice.aula){if(practice.status==='finished'){showPractice();paintLesson();}else nextLesson();}else showPractice();}
-addEventListener('pagehide',hush);
-async function leavePractice(){if(practice.status==='playing'&&!practice.aula&&!confirm('Sair do treino?'))return;clearTimeout(botTimer);hush();practice=null;partyId++;$('coach').classList.add('hidden');$('view-game').classList.remove('teach');$('backLobbyBtn').classList.remove('hidden');$('quitGameBtn').textContent='Encerrar';await goHome('');if(!user)authUI(false);}
-paintRecord();paintTutor();paintVoices();$('voicePick').onchange=e=>{voiceName=e.target.value;try{localStorage.setItem('cm_voz',voiceName);}catch{}speak(tutor().intro);};$('coachNext').onclick=nextLesson;$('coachAgain').onclick=$('coach').querySelector('.tface').onclick=()=>{const st=lesson();if(st)speak(st.voz);};document.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>startPractice(b.dataset.practice));
+async function leavePractice(){if(practice.status==='playing'&&!practice.aula&&!confirm('Sair do treino?'))return;clearTimeout(botTimer);practice=null;partyId++;$('coach').classList.add('hidden');$('view-game').classList.remove('teach');$('backLobbyBtn').classList.remove('hidden');$('quitGameBtn').textContent='Encerrar';await goHome('');if(!user)authUI(false);}
+paintRecord();$('coachNext').onclick=nextLesson;document.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>startPractice(b.dataset.practice));
 addEventListener('resize',()=>{if($('view-game').classList.contains('active'))renderGame();});
 // Partida rápida: enquanto procura, pergunta ao banco a cada 2 segundos.
 const TURN_SECONDS=45;
