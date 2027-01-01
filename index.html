@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><!--POLITICA--><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conexão Musical</title>
 <meta name="description" content="O jogo de cartas das figuras musicais. Jogue online ou treine contra o Maestro.">
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Conexão">
@@ -222,7 +222,7 @@ dialog ol{list-style:none;margin:0;padding:0}dialog li{display:flex;gap:14px;ali
 <p class="tiny">Na primeira vez que abrir pelo ícone, pode ser preciso entrar na conta de novo.</p>
 <div class="row"><button id="installNow" class="hidden">Instalar agora</button><button id="copyLink" class="secondary">Copiar link</button><button id="installClose" class="secondary">Fechar</button></div></dialog>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';
 const SUPABASE_URL='https://rzghsqhazaypdhghhfpw.supabase.co';
 const SUPABASE_KEY='sb_publishable_QSa04u70W4q-ICzsvOnrDA_wd9jRD1e';
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
